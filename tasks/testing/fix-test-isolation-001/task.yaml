@@ -1,0 +1,8 @@
+id: fix-test-isolation-001
+title: Fix test isolation leaks
+category: testing
+difficulty: medium
+tags: [isolation, shared-state]
+goal: "The tests leak state through the module-level defaultStore, so the suite fails when tests run together. Make every test independent: tests must pass in any order, on their own, and even when other code has already modified defaultStore. Use createStore() per test or resetDefaultStore() in hooks. Keep at least 6 tests, keep every documented behavior tested, and do not change the public API of src/store.mjs."
+limits: { steps: 40, seconds: 240 }
+sim: { baseline: 0.38 }

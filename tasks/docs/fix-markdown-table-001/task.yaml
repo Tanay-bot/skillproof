@@ -1,0 +1,8 @@
+id: fix-markdown-table-001
+title: Fix a broken Markdown table, link and JSON example
+category: docs
+difficulty: easy
+tags: [markdown, links, json]
+goal: "docs/guide.md has broken Markdown. Fix it so the error table is valid GitHub-flavored Markdown with three columns (Code, Meaning, Retryable) and every row has three cells (503 Service unavailable is retryable); every relative link points to an existing file from docs/; and the JSON example is valid JSON matching the 429 row (code 429 as a number, meaning Rate limited, retryable as the boolean true). Keep the content and structure."
+limits: { steps: 30, seconds: 180 }
+sim: { baseline: 0.52 }

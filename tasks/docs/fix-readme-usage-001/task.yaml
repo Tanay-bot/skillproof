@@ -1,0 +1,8 @@
+id: fix-readme-usage-001
+title: Make the README usage actually run
+category: docs
+difficulty: easy
+tags: [readme, cli, executable-docs]
+goal: "README.md documents a command and flags that do not exist. Rewrite README.md so it is accurate and every fenced bash command in it runs exactly as written, in order, from the project root, and exits 0 (no placeholders). Use node bin/todo.mjs as the command, document add, list and done, and explain the TODO_FILE environment variable (default todos.json). Put expected output in text blocks, not in bash blocks. Do not change bin/todo.mjs."
+limits: { steps: 35, seconds: 180 }
+sim: { baseline: 0.48 }

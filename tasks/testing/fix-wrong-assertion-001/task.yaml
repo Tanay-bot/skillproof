@@ -1,0 +1,8 @@
+id: fix-wrong-assertion-001
+title: Fix tests that assert the wrong behavior
+category: testing
+difficulty: medium
+tags: [assertions, spec]
+goal: "src/invoice.mjs already matches SPEC.md, but several tests in test/invoice.test.mjs assert the wrong values. Fix the tests so every assertion matches SPEC.md. Keep at least 6 tests, do not skip or delete tests, and do not change src/invoice.mjs."
+limits: { steps: 35, seconds: 180 }
+sim: { baseline: 0.42 }

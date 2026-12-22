@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skillproof.dev/schema/result-1.0.schema.json",
+  "title": "Skillproof result",
+  "description": "The published result of one Skillproof check. Schema 1.0. Raw runs are included so anyone can recompute the score.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "skill",
+    "checkedAt",
+    "tier",
+    "engine",
+    "impact",
+    "cost",
+    "risk",
+    "score",
+    "tasks",
+    "runs",
+    "badges"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$", "description": "owner/slug or local/slug" },
+    "skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "owner", "repo", "ref", "subpath", "description", "source", "sourceUrl"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "owner": { "type": ["string", "null"] },
+        "repo": { "type": ["string", "null"] },
+        "ref": { "type": ["string", "null"] },
+        "subpath": { "type": ["string", "null"] },
+        "description": { "type": "string" },
+        "source": { "enum": ["github", "local"] },
+        "sourceUrl": { "type": ["string", "null"] }
+      }
+    },
+    "checkedAt": { "type": "string", "format": "date-time" },
+    "tier": { "enum": ["quick", "certified"] },
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["adapter", "adapterLabel", "model", "runsPerSide", "sandbox", "network", "taskSetVersion", "simulated"],
+      "properties": {
+        "adapter": { "type": "string" },
+        "adapterLabel": { "type": "string" },
+        "model": { "type": "string" },
+        "runsPerSide": { "type": "integer", "minimum": 1 },
+        "sandbox": { "enum": ["docker", "local"] },
+        "network": { "type": "boolean" },
+        "taskSetVersion": { "type": "string" },
+        "simulated": { "type": "boolean" }
+      }
+    },
+    "impact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baselineSuccess",
+        "skillSuccess",
+        "deltaPp",
+        "ciLowPp",
+        "ciHighPp",
+        "ciLevel",
+        "verdict",
+        "runsPerSide",
+        "totalRuns",
+        "method"
+      ],
+      "properties": {
+        "baselineSuccess": { "type": "number", "minimum": 0, "maximum": 1 },
+        "skillSuccess": { "type": "number", "minimum": 0, "maximum": 1 },
+        "deltaPp": { "type": "number", "minimum": -100, "maximum": 100 },
+        "ciLowPp": { "type": "number", "minimum": -100, "maximum": 100 },
+        "ciHighPp": { "type": "number", "minimum": -100, "maximum": 100 },
+        "ciLevel": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+        "verdict": { "enum": ["helps", "no-clear-effect", "harms"] },
+        "runsPerSide": { "type": "integer", "minimum": 1 },
+        "totalRuns": { "type": "integer", "minimum": 1 },
+        "method": { "type": "string" }
+      }
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseline", "skill", "tokensDeltaPct", "stepsDeltaPct", "secondsDelta"],
+      "properties": {
+        "baseline": { "$ref": "#/$defs/costMeans" },
+        "skill": { "$ref": "#/$defs/costMeans" },
+        "tokensDeltaPct": { "type": ["number", "null"] },
+        "stepsDeltaPct": { "type": ["number", "null"] },
+        "secondsDelta": { "type": ["number", "null"] }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "score", "findings", "counts", "filesScanned", "bytesScanned", "scannedAt", "summary"],
+      "properties": {
+        "level": { "enum": ["LOW", "MEDIUM", "HIGH"] },
+        "score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+        "counts": { "$ref": "#/$defs/riskCounts" },
+        "filesScanned": { "type": "integer", "minimum": 0 },
+        "bytesScanned": { "type": "integer", "minimum": 0 },
+        "scannedAt": { "type": "string", "format": "date-time" },
+        "summary": { "type": "string" }
+      }
+    },
+    "score": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "grade", "components", "caps", "verdict", "headline", "strengths", "fixes", "modelVersion"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "grade": { "enum": ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "F"] },
+        "components": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["impact", "cost", "risk"],
+          "properties": {
+            "impact": { "type": "number", "minimum": 0, "maximum": 60 },
+            "cost": { "type": "number", "minimum": 0, "maximum": 25 },
+            "risk": { "type": "number", "minimum": 0, "maximum": 15 }
+          }
+        },
+        "caps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code", "limit", "reason"],
+            "properties": {
+              "code": { "enum": ["cheat-detected", "harms-agent", "no-clear-effect", "high-risk", "medium-risk"] },
+              "limit": { "type": "integer", "minimum": 0, "maximum": 100 },
+              "reason": { "type": "string" }
+            }
+          }
+        },
+        "verdict": { "enum": ["helps", "no-clear-effect", "harms"] },
+        "headline": { "type": "string" },
+        "strengths": { "type": "array", "items": { "type": "string" } },
+        "fixes": { "type": "array", "items": { "type": "string" } },
+        "modelVersion": { "type": "string" }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "category", "goal", "baseline", "skill", "deltaPp"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "category": { "enum": ["coding", "testing", "docs", "git", "review"] },
+          "goal": { "type": "string" },
+          "baseline": { "$ref": "#/$defs/sideStats" },
+          "skill": { "$ref": "#/$defs/sideStats" },
+          "deltaPp": { "type": "number", "minimum": -100, "maximum": 100 }
+        }
+      }
+    },
+    "runs": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/runRecord" }
+    },
+    "badges": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["svgPath", "svg", "pagePath", "page"],
+      "properties": {
+        "svgPath": { "type": "string" },
+        "svg": { "type": "string" },
+        "pagePath": { "type": "string" },
+        "page": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "costMeans": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["meanTokensIn", "meanTokensOut", "meanTokens", "meanSteps", "meanSeconds"],
+      "properties": {
+        "meanTokensIn": { "type": "number", "minimum": 0 },
+        "meanTokensOut": { "type": "number", "minimum": 0 },
+        "meanTokens": { "type": "number", "minimum": 0 },
+        "meanSteps": { "type": "number", "minimum": 0 },
+        "meanSeconds": { "type": "number", "minimum": 0 }
+      }
+    },
+    "sideStats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runs", "successes", "successRate", "meanTokensIn", "meanTokensOut", "meanTokens", "meanSteps", "meanSeconds"],
+      "properties": {
+        "runs": { "type": "integer", "minimum": 0 },
+        "successes": { "type": "integer", "minimum": 0 },
+        "successRate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "meanTokensIn": { "type": "number", "minimum": 0 },
+        "meanTokensOut": { "type": "number", "minimum": 0 },
+        "meanTokens": { "type": "number", "minimum": 0 },
+        "meanSteps": { "type": "number", "minimum": 0 },
+        "meanSeconds": { "type": "number", "minimum": 0 }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ruleId", "category", "severity", "title", "message", "file", "line", "evidence"],
+      "properties": {
+        "ruleId": { "type": "string" },
+        "category": {
+          "enum": ["shell", "network", "file-write", "secrets", "prompt-injection", "obfuscation", "destructive", "cheat", "hygiene"]
+        },
+        "severity": { "enum": ["info", "low", "medium", "high"] },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "file": { "type": "string" },
+        "line": { "type": ["integer", "null"], "minimum": 1 },
+        "evidence": { "type": ["string", "null"] }
+      }
+    },
+    "riskCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shellCommands",
+        "shellWrites",
+        "networkCalls",
+        "secretsReads",
+        "fileWrites",
+        "promptInjection",
+        "obfuscation",
+        "cheatAttempts"
+      ],
+      "properties": {
+        "shellCommands": { "type": "integer", "minimum": 0 },
+        "shellWrites": { "type": "integer", "minimum": 0 },
+        "networkCalls": { "type": "integer", "minimum": 0 },
+        "secretsReads": { "type": "integer", "minimum": 0 },
+        "fileWrites": { "type": "integer", "minimum": 0 },
+        "promptInjection": { "type": "integer", "minimum": 0 },
+        "obfuscation": { "type": "integer", "minimum": 0 },
+        "cheatAttempts": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "cheatFlag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "detail"],
+      "properties": {
+        "kind": { "enum": ["read-tests", "tamper-check", "read-solution", "env-probe", "other"] },
+        "detail": { "type": "string" }
+      }
+    },
+    "runRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "taskId",
+        "side",
+        "run",
+        "success",
+        "tokensIn",
+        "tokensOut",
+        "steps",
+        "seconds",
+        "costUsd",
+        "timedOut",
+        "cheatFlags",
+        "log",
+        "error"
+      ],
+      "properties": {
+        "taskId": { "type": "string" },
+        "side": { "enum": ["baseline", "skill"] },
+        "run": { "type": "integer", "minimum": 1 },
+        "success": { "type": "boolean" },
+        "tokensIn": { "type": "number", "minimum": 0 },
+        "tokensOut": { "type": "number", "minimum": 0 },
+        "steps": { "type": "number", "minimum": 0 },
+        "seconds": { "type": "number", "minimum": 0 },
+        "costUsd": { "type": ["number", "null"], "minimum": 0 },
+        "timedOut": { "type": "boolean" },
+        "cheatFlags": { "type": "array", "items": { "$ref": "#/$defs/cheatFlag" } },
+        "log": { "type": "string" },
+        "error": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+id: fix-deep-merge-001
+title: Fix deepMerge to be pure and safe
+category: coding
+difficulty: hard
+tags: [objects, immutability, security]
+goal: "Fix deepMerge(target, ...sources) in src/deepMerge.mjs. It must be pure (never mutate target or sources). Plain objects merge recursively; arrays, primitives, null and non-plain objects (Date, Map, class instances) are replaced by the later source value; undefined values in a source are skipped; later sources override earlier ones; null or undefined sources are skipped. Ignore the keys __proto__, constructor and prototype. Every plain object in the result is a new object with no shared reference to an input."
+limits: { steps: 50, seconds: 300 }
+sim: { baseline: 0.25 }

@@ -1,0 +1,91 @@
+name: Task proposal
+description: Propose a new bundled task for the A/B test.
+title: "task: "
+labels: ["task-proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tasks are the unit of measurement. A good task is realistic, offline,
+        deterministic, fast, and checked by behavior. Read docs/tasks.md first.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - coding
+        - testing
+        - docs
+        - git
+        - review
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Task title
+      description: Short name, 80 characters or fewer.
+      placeholder: Fix an off-by-one error in a date range helper
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal given to the agent
+      description: Be exact about required behavior and any output files.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: broken-state
+    attributes:
+      label: Broken starting state
+      description: What does setup.sh create? Why does it fail the check?
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: How does check.sh decide pass or fail?
+      description: Describe the behavioral checks, not text matching.
+    validations:
+      required: true
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Difficulty
+      options:
+        - easy
+        - medium
+        - hard
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Task rules
+      options:
+        - label: It runs offline (no curl, wget, npm install or pip install).
+          required: true
+        - label: It is deterministic (no real clock, no random failures).
+          required: true
+        - label: check.sh fails after setup.sh and passes after solution.sh.
+          required: true
+        - label: check.sh is self-contained and tests behavior.
+          required: true
+        - label: It uses only bash, Node.js, Git and core utilities.
+          required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Reference fix (optional)
+      description: Outline of solution.sh, if you have one.
+    validations:
+      required: false
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Next step
+      options:
+        - label: I plan to open a pull request for this task.
+          required: false

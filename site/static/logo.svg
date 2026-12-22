@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 40" width="232" height="40" role="img" aria-label="Skillproof">
+  <title>Skillproof</title>
+  <rect x="2" y="4" width="32" height="32" rx="3" fill="#10151B"/>
+  <path d="M7 19.6 L14 26.4 L27 11.6" fill="none" stroke="#2BD68F" stroke-width="3.3" stroke-linecap="square" stroke-linejoin="miter"/>
+  <g stroke="#ECE7DA" stroke-opacity="0.55" stroke-width="1.2">
+    <line x1="8" y1="29.6" x2="27" y2="29.6"/>
+    <line x1="10" y1="29.6" x2="10" y2="32.6"/>
+    <line x1="15.5" y1="29.6" x2="15.5" y2="31.7"/>
+    <line x1="21" y1="29.6" x2="21" y2="32.6"/>
+    <line x1="26" y1="29.6" x2="26" y2="31.7"/>
+  </g>
+  <text x="46" y="29" font-family="Georgia, 'Iowan Old Style', serif" font-size="28" fill="#10151B" letter-spacing="-0.3">skillproof</text>
+</svg>

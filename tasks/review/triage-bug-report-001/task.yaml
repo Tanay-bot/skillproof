@@ -1,0 +1,9 @@
+id: triage-bug-report-001
+title: Triage a bug report to its root causes
+category: review
+difficulty: hard
+tags: [debugging, root-cause, triage]
+goal: >-
+  Triage BUG_REPORT.md by reading the code in src/ and write review.json using the format and severity levels in REVIEW_GUIDE.md. Find the two defects in src/cache.mjs that explain the report: an eviction bug (data loss, high severity) and a TTL boundary bug (medium severity). Report each at the exact line of the faulty statement with an issue text naming the problem. The summary must name the root-cause file (src/cache.mjs) and state that the log noise from src/logger.mjs is not a defect; do not add findings for src/logger.mjs.
+limits: { steps: 45, seconds: 300 }
+sim: { baseline: 0.25 }

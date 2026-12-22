@@ -1,0 +1,8 @@
+id: fix-api-doc-example-001
+title: Fix API docs and make every example run
+category: docs
+difficulty: medium
+tags: [api-docs, examples, executable-docs]
+goal: "docs/api.md does not match src/client.mjs. Fix every statement and example: createClient({ baseUrl, fetchImpl, headers }); get(path, { query, headers }) and post(path, body, options) resolve with { status, data }; request(method, path, options) is the general method; there is no client.delete method and you must not document one; failed responses reject with ApiError carrying status, body and message. Every js block must be a complete ESM example that runs without throwing against the real client with the global fetch. Do not change src/client.mjs."
+limits: { steps: 45, seconds: 240 }
+sim: { baseline: 0.35 }

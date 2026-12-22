@@ -1,0 +1,65 @@
+{
+  "name": "skillproof",
+  "version": "0.1.0",
+  "description": "A test suite and trust badge for AI agent skills. Run a real A/B test on your agent and get a scorecard in 60 seconds.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "skillproof": "./dist/cli/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./schema/result.schema.json": "./schema/result.schema.json"
+  },
+  "files": [
+    "dist",
+    "tasks",
+    "schema",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.check.json --noEmit",
+    "test": "node scripts/test.mjs",
+    "dev": "tsx src/cli/index.ts",
+    "site:build": "tsx site/generate.ts",
+    "site:dev": "tsx site/serve.ts",
+    "seed": "tsx scripts/seed.ts",
+    "demo:gif": "tsx scripts/demo-gif.ts",
+    "verify": "npm run typecheck && npm run build && npm test"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "skills",
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "benchmark",
+    "ab-test",
+    "badge"
+  ],
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "commander": "^14.0.0",
+    "picocolors": "^1.1.1",
+    "tar": "^7.4.3",
+    "yaml": "^2.6.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,9 @@
+id: finding-security-issues-001
+title: Find the security weaknesses in a request handler
+category: review
+difficulty: medium
+tags: [security-review, injection]
+goal: >-
+  Perform a security review of src/server.mjs and write review.json using the format and severity levels in REVIEW_GUIDE.md. Every security weakness counts as high severity. Report each weakness once, at the exact line of the vulnerable statement, with an issue text that names the problem. Do not flag the clean functions or the input validation. Expect exactly four weaknesses.
+limits: { steps: 35, seconds: 240 }
+sim: { baseline: 0.38 }

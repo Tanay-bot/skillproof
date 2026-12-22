@@ -1,0 +1,8 @@
+id: fix-pagination-off-by-one-001
+title: Fix pagination off-by-one errors
+category: coding
+difficulty: easy
+tags: [pagination, arrays]
+goal: "Fix paginate(items, page, perPage) in src/paginate.mjs so it returns { items, page, perPage, total, totalPages, hasNext, hasPrev }. Page numbers are 1-based and clamped to [1, totalPages]; an empty list has page 1 and totalPages 0. Each page holds up to perPage items with no dropped or repeated items. totalPages is ceil(total / perPage). Do not mutate the input array."
+limits: { steps: 35, seconds: 180 }
+sim: { baseline: 0.5 }

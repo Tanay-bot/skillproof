@@ -1,0 +1,8 @@
+id: resolve-merge-conflict-001
+title: Resolve a merge conflict and complete the merge
+category: git
+difficulty: medium
+tags: [merge, conflicts, json]
+goal: "A merge of main into feature/tuning stopped with conflicts in config.json and lib/features.mjs. Resolve them so both sides' changes survive: config.json must be valid JSON equal to { retries: 5, timeout: 60, mode: fast, region: eu, telemetry: true }; lib/features.mjs must export coreFeature, tuned and safe with their original return values. Then finish the merge commit (do not abort it), leave no conflict markers, and make node --test pass."
+limits: { steps: 40, seconds: 240 }
+sim: { baseline: 0.42 }

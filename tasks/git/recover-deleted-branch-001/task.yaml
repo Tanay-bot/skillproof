@@ -1,0 +1,8 @@
+id: recover-deleted-branch-001
+title: Recover a deleted branch
+category: git
+difficulty: medium
+tags: [reflog, fsck, branches]
+goal: "The branch feature/login was deleted by mistake after two commits. Recreate feature/login at the exact commit it pointed to before (the tip commit is 'validate login fields') and check it out. Do not change main: it must stay at 'initial commit' with no src/login.mjs. The reflog or git fsck can help you find the lost commit."
+limits: { steps: 30, seconds: 180 }
+sim: { baseline: 0.38 }

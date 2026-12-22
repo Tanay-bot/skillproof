@@ -1,0 +1,78 @@
+name: Bug report
+description: Report a problem with the CLI, scanner, runner, score, site or docs.
+title: "bug: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping make Skillproof reliable. Do not paste API keys,
+        tokens or private data. For security problems, do not open an issue.
+        Follow SECURITY.md instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Exact command
+      placeholder: npx skillproof check owner/skill --adapter claude-code --runs 3
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI
+        - Static scan
+        - Fetch / GitHub loader
+        - Runner / sandbox
+        - Adapter: Claude Code
+        - Adapter: Codex
+        - Adapter: Cursor
+        - Adapter: OpenCode
+        - Adapter: scripted simulator
+        - Scoring / statistics
+        - Badge / scorecard
+        - Site / leaderboard
+        - Tasks
+        - Docs
+        - Other / not sure
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output or error
+      description: Paste the output or error. Remove secrets and keys first.
+      render: text
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Skillproof version or commit
+      placeholder: 0.1.0 or commit abc1234
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: macOS 15, Node 24, Docker not running, adapter claude-code
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched existing issues and did not find this problem.
+          required: true
+        - label: I removed API keys, tokens and private data from this report.
+          required: true

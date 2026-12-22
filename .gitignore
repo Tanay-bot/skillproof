@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-check/
+*.tsbuildinfo
+.DS_Store
+.tmp/
+.tmp-*/
+site/dist/
+coverage/
+*.log
+.env
+.env.*

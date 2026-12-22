@@ -1,0 +1,9 @@
+id: config-review-001
+title: Review a deployment config against its rules
+category: review
+difficulty: hard
+tags: [config-review, security, yaml]
+goal: >-
+  Review config/deploy.yaml against the rules in src/schema.mjs and write review.json using the format and severity levels in REVIEW_GUIDE.md. Report every rule violation at the exact line of the offending value, with severity based on the guide (a plaintext secret is high; an outage-causing replica count is high or medium). Expect exactly four violations. Do not flag the name, region, maxRetries or comment lines.
+limits: { steps: 35, seconds: 240 }
+sim: { baseline: 0.28 }

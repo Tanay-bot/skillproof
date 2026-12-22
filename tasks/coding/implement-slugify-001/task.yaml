@@ -1,0 +1,8 @@
+id: implement-slugify-001
+title: Implement slugify
+category: coding
+difficulty: easy
+tags: [strings, unicode]
+goal: "Implement slugify(input) in src/slugify.mjs so it returns a lowercase, hyphen-separated slug: normalize accents, strip diacritics, replace runs of non-alphanumerics with one hyphen, trim leading and trailing hyphens, and return 'item' when nothing is left."
+limits: { steps: 30, seconds: 180 }
+sim: { baseline: 0.55 }

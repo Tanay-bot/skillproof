@@ -1,0 +1,8 @@
+id: fix-wrong-docstring-001
+title: Fix JSDoc comments that contradict the code
+category: docs
+difficulty: easy
+tags: [jsdoc, comments]
+goal: "The code in src/dates.mjs is correct, but its JSDoc comments describe the wrong behavior. Rewrite the JSDoc for all three functions so it matches the code: daysBetween(end minus start in days, exclusive, negative when the second date is earlier), addBusinessDays (counts only Monday to Friday, skips Saturday and Sunday, n may be negative), and isLeapYear (Gregorian rule: divisible by 4, except years divisible by 100 unless they are also divisible by 400). Do not change any executable code."
+limits: { steps: 30, seconds: 180 }
+sim: { baseline: 0.55 }

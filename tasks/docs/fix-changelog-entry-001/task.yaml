@@ -1,0 +1,8 @@
+id: fix-changelog-entry-001
+title: Make the changelog entry match the diff
+category: docs
+difficulty: medium
+tags: [changelog, keep-a-changelog, accuracy]
+goal: "changes.diff describes the real changes since version 1.4.0, but the [Unreleased] section of CHANGELOG.md is inaccurate. Rewrite only the [Unreleased] section using Keep a Changelog headings (### Added, ### Changed, ### Fixed, ### Removed) so every real change appears under the right heading: the new --dry-run flag, the deploy timeout default changing from 30 to 60 seconds, the crash fix for an empty config file, and the removal of the --legacy flag. Do not claim anything that is not in the diff (for example --parallel). Keep the header and the [1.4.0] section exactly as they are."
+limits: { steps: 40, seconds: 240 }
+sim: { baseline: 0.4 }

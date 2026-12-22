@@ -1,0 +1,75 @@
+name: Skill submission
+description: Submit a public skill to be checked and listed on the leaderboard.
+title: "skill: "
+labels: ["skill-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit a public skill you own or have permission to submit. The check
+        runs an A/B test against the agent, not a rubric review. Results are
+        public, including raw runs.
+  - type: input
+    id: locator
+    attributes:
+      label: Skill locator
+      description: owner/repo or owner/repo/sub/path, or a GitHub URL.
+      placeholder: anthropics/skills/skills/pdf
+    validations:
+      required: true
+  - type: input
+    id: repo-url
+    attributes:
+      label: Repository URL
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Best task category
+      description: Which bundled task category fits the skill best?
+      options:
+        - coding
+        - testing
+        - docs
+        - git
+        - review
+        - Not sure (detect automatically)
+    validations:
+      required: true
+  - type: textarea
+    id: what-it-does
+    attributes:
+      label: What does the skill do?
+      description: One or two sentences. What claim should the test check?
+    validations:
+      required: true
+  - type: dropdown
+    id: checked
+    attributes:
+      label: Did you run a check yourself?
+      options:
+        - Yes, with a real agent adapter
+        - Yes, with the offline scripted simulator only
+        - No, please run it
+    validations:
+      required: true
+  - type: input
+    id: adapter
+    attributes:
+      label: Adapter and model used (if any)
+      placeholder: claude-code, sonnet, 10 runs per side
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirm
+      options:
+        - label: The skill is public and I have permission to submit it.
+          required: true
+        - label: I understand simulated preview results are labeled and are not a measurement.
+          required: true
+        - label: I agree to follow the Code of Conduct.
+          required: true

@@ -1,0 +1,8 @@
+id: parse-csv-quoted-001
+title: Parse CSV with quoted fields
+category: coding
+difficulty: medium
+tags: [parsing, csv, state-machine]
+goal: "Implement parseCsv(text) in src/csv.mjs to return a string[][]. Handle quoted fields with commas, escaped quotes (two double quotes inside a quoted field), newlines inside quotes, CRLF and LF line endings, and an optional trailing newline. An empty input returns []. Quoted fields keep their spaces; unquoted fields keep their exact text. Do not emit a trailing empty row."
+limits: { steps: 45, seconds: 240 }
+sim: { baseline: 0.38 }

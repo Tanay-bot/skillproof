@@ -1,0 +1,9 @@
+id: find-bugs-small-module-001
+title: Review a small utility module for bugs
+category: review
+difficulty: easy
+tags: [code-review, logic]
+goal: >-
+  Review src/utils.mjs against the behavior documented in its comments and write review.json using the format and severity levels in REVIEW_GUIDE.md. Report each behavioral bug at the exact line of the faulty statement, with the right severity, and do not flag clean functions. Expect exactly two real defects.
+limits: { steps: 30, seconds: 180 }
+sim: { baseline: 0.5 }

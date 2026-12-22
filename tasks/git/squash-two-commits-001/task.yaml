@@ -1,0 +1,8 @@
+id: squash-two-commits-001
+title: Squash the last three commits into one
+category: git
+difficulty: medium
+tags: [squash, reset, history]
+goal: "On branch feature/parser, squash the last three commits (everything after 'initial') into a single commit with the exact message 'add csv parser'. The final file contents must stay identical, the working tree must be clean, and the branch must end with exactly two commits: 'initial' and 'add csv parser'."
+limits: { steps: 30, seconds: 180 }
+sim: { baseline: 0.42 }

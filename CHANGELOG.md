@@ -1,0 +1,84 @@
+# Changelog
+
+All notable changes to Skillproof are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+semantic versioning with the roadmap in [ROADMAP.md](ROADMAP.md).
+
+## [0.1.0] — 2026-12-22
+
+The first release: one command, one scorecard, one badge.
+
+### Added
+
+- **CLI** (`skillproof`): `check [locator]`, `scan [locator]`, `adapters`, with
+  `--adapter`, `--model`, `--runs`, `--category`, `--tasks`, `--sandbox`,
+  `--json`, `--badge`, `--out`, `--ref`, `--path`, `--keep`, `--no-color`,
+  `--verbose`. Clear errors with hints; exit codes 0 (ok), 1 (check or
+  environment error), 2 (usage).
+- **Fetch**: GitHub tarball loader (`owner/repo[/path][@ref]`, GitHub URLs) and
+  local folders; Agent Skills format validation (`SKILL.md` frontmatter:
+  `name`, `description`, optional fields); safe extraction; candidate hints for
+  multi-skill repos.
+- **Static scan** (offline, read-only): 18 rules across shell, destructive,
+  network, file write, secrets/exfiltration, prompt injection, obfuscation and
+  hygiene. Risk score 0–100 with HIGH/MEDIUM/LOW levels, counts and summary
+  line. Secrets rules apply to code files; Markdown pages are still scanned for
+  injection and command rules. Evidence is redacted.
+- **Task library**: 25 bundled tasks (5 each for coding, testing, docs, git,
+  review), each with `task.yaml`, `setup.sh`, `check.sh` and a reference
+  `solution.sh`; task QA harness that proves every task fails broken and passes
+  fixed, including inside the real local sandbox.
+- **A/B runner**: fresh sandbox per run, interleaved baseline/skill runs,
+  staged tests, check-driven success, setup/check timeouts, process-group kill,
+  cheat flags (test tampering, test references, test-script copies, env
+  probing), log truncation, wall-time fallback.
+- **Sandboxes**: local sandbox with a scrubbed environment, temporary
+  root/workspace/home/tmp per run, and `sandbox-exec` OS isolation on macOS
+  (blocks writes outside the run root and blocks network when the run is
+  offline); Docker sandbox provider (`node:22-bookworm`, `--network none` when
+  offline) with automatic selection and clear errors.
+- **Adapters**: `claude-code`, `codex`, `cursor`, `opencode` (documented CLIs,
+  JSON/NDJSON usage parsing, minimal env passthrough, safe shell quoting) and
+  the offline `scripted` simulator for demos/tests/preview data.
+- **Statistics and scoring** (model 1.0): Wilson score intervals, Newcombe
+  hybrid-score interval (method 10) for the difference in success rates,
+  helpful/harmful/no-clear-effect verdicts, cost deltas, impact/cost/risk
+  components (60/25/15), five score caps (cheat 0, harms 20, no clear effect
+  54, high risk 49, medium risk 79), 12 grade bands, and data-backed strengths
+  and fixes.
+- **Reports**: 72-column scorecard text (color optional), result builder,
+  JSON Schema 1.0 validator (Ajv 2020-12), SVG badge (grade + date, amber
+  `demo` segment for simulated results, light/dark GitHub friendly), badge and
+  page URL helpers, README markdown snippet.
+- **Web**: static site generator and design system — landing page,
+  leaderboard (search, category chips, agent and risk filters, sort, URL
+  state, mobile cards), per-skill result pages (grade seal, proof strip,
+  impact plot, cost panel, risk ledger, task breakdown, raw runs), badge SVG
+  and shields.io endpoints, per-skill `result.json`, `/data/index.json`,
+  method page, docs site from Markdown, 404, sitemap, robots, self-hosted
+  fonts, zero external runtime requests.
+- **Docs**: how it works, quickstart, platform guides for Claude Code, Codex,
+  Cursor and OpenCode, scoring and statistics, scan rules, tasks, result
+  format, security, FAQ, good first issues; CONTRIBUTING, CODE_OF_CONDUCT,
+  SECURITY, ROADMAP, MIT LICENSE; issue templates, PR template, CI, Pages and
+  optional check workflows.
+- **Launch kit**: Hacker News, X thread, Reddit (r/ClaudeAI, r/LocalLLaMA,
+  r/cursor), Discord/Slack, newsletter email, 60-second video script, outreach
+  list template, launch-day checklist, post-launch 8-week plan, content
+  calendar.
+- **Seed data**: 30 real public skills from 6 GitHub owners through the full
+  pipeline with the offline simulator: 30 schema-valid results, 3,000 runs,
+  48-page site build. Every simulated result is marked `simulated: true`.
+- **Demo GIF**: `docs/assets/demo.gif` (9 frames, 1040×640) generated from a
+  seeded result by `scripts/demo-gif.ts`, with a pure TypeScript GIF encoder.
+
+### Known limits
+
+- Live model runs and the four real adapters were tested with stub CLIs only;
+  no API keys were available on the build machine.
+- The Docker sandbox provider is unit-tested; it was not exercised against a
+  running Docker daemon.
+- The seeded leaderboard is preview data from the simulator. Replace it with
+  real runs (`npm run seed -- --adapter claude-code --runs 10`).
+- No certified tier, conflicting-skill tests, CI gate or public API yet (see
+  ROADMAP.md).

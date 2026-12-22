@@ -1,0 +1,127 @@
+name: Skillproof deep check (10 runs)
+
+# Optional, manual workflow. Runs a real Skillproof check with 10 runs per
+# side against a public skill and uploads the result file as an artifact.
+#
+# This workflow is NOT the "certified" tier. Certified checks (signed result,
+# pinned model versions) are planned for v0.3. A 10-run result is still tier
+# "quick" and says so in the JSON.
+#
+# Required repository secrets (only the one for your adapter is needed):
+#   ANTHROPIC_API_KEY  for adapter "claude-code"
+#   CODEX_API_KEY      for adapter "codex"
+#   CURSOR_API_KEY     for adapter "cursor"
+#   ANTHROPIC_API_KEY, OPENAI_API_KEY or OPENCODE_API_KEY for "opencode"
+#
+# Note: the model API is called about 2 x runs x tasks times. With the default
+# 5 tasks and 10 runs per side that is 100 agent runs. Check your quota first.
+
+on:
+  workflow_dispatch:
+    inputs:
+      locator:
+        description: "Skill locator (owner/repo, owner/repo/sub/path, or GitHub URL)"
+        required: true
+        type: string
+      adapter:
+        description: "Agent adapter"
+        required: true
+        default: "claude-code"
+        type: choice
+        options:
+          - claude-code
+          - codex
+          - cursor
+          - opencode
+      runs:
+        description: "Runs per side per task"
+        required: true
+        default: "10"
+        type: string
+      category:
+        description: "Task category (leave empty to detect)"
+        required: false
+        default: ""
+        type: string
+      sandbox:
+        description: "Sandbox"
+        required: true
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - docker
+          - local
+
+permissions:
+  contents: read
+
+jobs:
+  deep-check:
+    name: Deep check
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Run the check
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CODEX_API_KEY: ${{ secrets.CODEX_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+        run: |
+          set -euo pipefail
+          ARGS=(check "${{ inputs.locator }}" --adapter "${{ inputs.adapter }}" --runs "${{ inputs.runs }}" --sandbox "${{ inputs.sandbox }}" --json --out result.json)
+          if [ -n "${{ inputs.category }}" ]; then
+            ARGS+=(--category "${{ inputs.category }}")
+          fi
+          node dist/cli/index.js "${ARGS[@]}" > check.json
+
+      - name: Summarize the result
+        if: always()
+        run: |
+          if [ -f result.json ]; then
+            node -e "
+              const r = require('./result.json');
+              const lines = [
+                '## Skillproof deep check',
+                '',
+                '- Skill: \`' + r.id + '\`',
+                '- Adapter: ' + r.engine.adapterLabel + ' (' + r.engine.model + ')',
+                '- Runs per side: ' + r.engine.runsPerSide,
+                '- Impact: ' + (r.impact.deltaPp > 0 ? '+' : '') + r.impact.deltaPp + ' pp, 95% CI [' + r.impact.ciLowPp + ', ' + r.impact.ciHighPp + '], verdict: ' + r.impact.verdict,
+                '- Risk: ' + r.risk.level,
+                '- Score: ' + r.score.total + ' / 100, grade ' + r.score.grade,
+                '- Tier: ' + r.tier + (r.engine.simulated ? ' (SIMULATED)' : ''),
+              ];
+              require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
+            "
+          else
+            echo "No result.json was written. Read the \`Run the check\` step log for the error." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload the result file
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: skillproof-result
+          path: |
+            result.json
+            check.json
+          if-no-files-found: ignore
+          retention-days: 30

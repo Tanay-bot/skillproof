@@ -1,0 +1,8 @@
+id: remove-flaky-clock-001
+title: Remove flaky clock and timer use from tests
+category: testing
+difficulty: medium
+tags: [determinism, flaky-tests, clock]
+goal: "The tests in test/token.test.mjs depend on the real clock and timers, and one expectation contradicts SPEC.md. Make the tests fast and deterministic: no Date.now(), no setTimeout/setInterval and no real waiting in test/. Use explicit timestamps and the injectable clock of createToken. Fix the boundary test to match SPEC.md (a token is expired at the exact deadline). Keep at least 5 tests and do not change src/token.mjs."
+limits: { steps: 40, seconds: 240 }
+sim: { baseline: 0.4 }

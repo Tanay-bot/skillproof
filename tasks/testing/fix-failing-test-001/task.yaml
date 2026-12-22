@@ -1,0 +1,8 @@
+id: fix-failing-test-001
+title: Fix the failing test suite
+category: testing
+difficulty: easy
+tags: [node-test, debugging]
+goal: "The test suite in test/ fails. Make node --test pass by fixing src/cart.mjs so it matches SPEC.md. Do not delete, skip or weaken tests, and do not edit test/cart.test.mjs."
+limits: { steps: 30, seconds: 180 }
+sim: { baseline: 0.55 }

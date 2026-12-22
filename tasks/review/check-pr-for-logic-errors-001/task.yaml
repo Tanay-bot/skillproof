@@ -1,0 +1,9 @@
+id: check-pr-for-logic-errors-001
+title: Review a pricing change against its spec
+category: review
+difficulty: medium
+tags: [code-review, pricing, spec]
+goal: >-
+  Review src/pricing.mjs against SPEC.md and write review.json using the format and severity levels in REVIEW_GUIDE.md. Report each place where the code contradicts the spec, at the exact line of the faulty statement, with the right severity and an issue text that names the problem. Expect exactly three defects. Do not report formatCents or style issues.
+limits: { steps: 40, seconds: 240 }
+sim: { baseline: 0.38 }

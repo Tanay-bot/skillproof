@@ -1,0 +1,8 @@
+id: retry-backoff-helper-001
+title: Implement a retry helper with exponential backoff
+category: coding
+difficulty: medium
+tags: [async, retries, backoff]
+goal: "Implement retry(fn, options) in src/retry.mjs. fn(attempt) is called with attempt starting at 1. On failure, retry up to retries more times (default 3) after waiting baseDelayMs * factor^(n-1), capped at maxDelayMs (defaults 100, 2, 2000). Wait through the injectable sleep(ms) option. If shouldRetry(error, attempt) returns false, rethrow at once. Call onRetry(error, attempt, delayMs) before each wait. Resolve with fn's value on success; after the last failed attempt reject with the last error."
+limits: { steps: 45, seconds: 240 }
+sim: { baseline: 0.38 }
