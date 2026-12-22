@@ -223,6 +223,8 @@ test('check --adapter scripted --json --badge --out produces a valid ResultDocum
       'implement-slugify-001',
       '--runs',
       '1',
+      '--sandbox',
+      'local',
       '--json',
       '--badge',
       '--out',
@@ -305,7 +307,7 @@ test('check default output prints the scorecard and respects --no-color / FORCE_
   const tmp = makeTempDir('skillproof-cli-checkpretty');
   try {
     const skill = makeSkill(tmp);
-    const args = ['check', skill, '--adapter', 'scripted', '--tasks', 'implement-slugify-001', '--runs', '1', '--badge'];
+    const args = ['check', skill, '--adapter', 'scripted', '--tasks', 'implement-slugify-001', '--runs', '1', '--sandbox', 'local', '--badge'];
 
     const plain = runCli(args);
     assert.equal(plain.code, 0, plain.stderr);
@@ -345,6 +347,8 @@ test('check --verbose writes per-run progress to stderr and a raw summary to std
       'implement-slugify-001',
       '--runs',
       '1',
+      '--sandbox',
+      'local',
       '--verbose',
       '--no-color',
     ]);

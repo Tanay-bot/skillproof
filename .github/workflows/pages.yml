@@ -1,8 +1,12 @@
 name: Deploy site to GitHub Pages
 
+# Manual until GitHub Pages is enabled for this repository with a custom
+# domain (Settings -> Pages -> Source: GitHub Actions, custom domain
+# skillproof.dev). The site uses root-absolute URLs (/assets/..., /s/...), so
+# it must run at a domain root, not under /skillproof/. After Pages is on and
+# the SKILLPROOF_SITE_URL repository variable is set, add
+# `push: { branches: [main] }` to the triggers below to deploy on every push.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
