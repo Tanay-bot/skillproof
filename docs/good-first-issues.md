@@ -32,14 +32,16 @@ Labels used: `good first issue`, plus one area label such as `area: scan`,
 - **Files:** `src/cli/`
 - **Done when:** `--help` shows it, with no more than 10 lines.
 
-## 3. Add an `--runs` hint when the interval includes zero
+## 3. Flag PowerShell network aliases `iwr` and `irm` in the scan
 
-- **Labels:** `good first issue`, `area: score`
-- **What:** When the verdict is "no clear effect" and `runsPerSide` is under
-  10, make sure the first fix line suggests `--runs 10` and names the current
-  number of runs.
-- **Files:** `src/score/advice.ts`, `tests/score.test.ts`
-- **Done when:** a test covers N = 3 and N = 10.
+- **Labels:** `good first issue`, `area: scan`
+- **What:** `NET-001` catches `Invoke-WebRequest` and `Invoke-RestMethod`, but
+  not their common aliases `iwr` and `irm`. Add word-bounded patterns for both
+  so `iwr https://example.com` and `irm https://example.com/x.ps1` count as
+  network calls, without matching plain words such as "firm".
+- **Files:** `src/scan/rules.ts`, `tests/scan.test.ts`, `docs/scan-rules.md`
+- **Done when:** tests cover `iwr` and `irm` as network calls and a plain word
+  as a negative case, and the rules doc mentions both aliases under `NET-001`.
 
 ## 4. Add a task: fix a broken YAML config
 

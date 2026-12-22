@@ -304,10 +304,11 @@ Runner rules:
   fall back to plain exec if `sandbox-exec` is unavailable or fails its self
   test. Document plainly: local sandbox is best-effort; Docker is the strong
   boundary.
-- Docker sandbox: `docker run -d --name sp-<rand> -v <workdir>:/workspace -w
-  /workspace [--network none] <image> sleep infinity` (image default
-  `node:22-bookworm`, override with `options.dockerImage`), exec via
-  `docker exec -w /workspace`, destroy removes container and temp dir.
+- Docker sandbox: `docker run -d --name sp-<rand> --workdir /sandbox/workspace
+  -v <temp root>:/sandbox [--network none] <image> sleep infinity` (image
+  default `node:22-bookworm`, override with `options.dockerImage`). The temp
+  root holds `workspace/`, `home/` and `tmp/`. Exec runs in `/sandbox/workspace`;
+  destroy removes container and temp dir.
   `available()` returns ok:false with a reason when the daemon is unreachable.
 - `selectSandboxKind('auto')`: Docker if `available().ok`, else local.
   `'docker'` requested but unavailable → throw `EnvironmentError` with hint to
@@ -354,7 +355,9 @@ Commander program named `skillproof`, version from package.json.
     lines go to stderr);
   - `--out <file>`: write pretty JSON to file (and print path to stderr);
   - `--badge`: print badge URL, page URL and markdown snippet (stdout when
-    not `--json`, else stderr).
+    not `--json`, else stderr). For a local skill id (`local/<slug>`), print
+    the two URLs and a `Note` line instead of the markdown snippet, because a
+    local id has no published page or badge.
   Clean up fetch temp dir; exit 0 on success.
 - `skillproof scan [locator]` options: `--json`, `--out <file>`, `--ref`,
   `--path`, `--no-color`, `--verbose`. Offline, no adapter. Pretty output:

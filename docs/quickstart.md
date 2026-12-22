@@ -25,7 +25,7 @@ One command, one scorecard, one badge.
 > `npx skillproof` with `node dist/cli/index.js`.
 
 ```bash
-git clone https://github.com/skillproof/skillproof.git
+git clone https://github.com/Tanay-bot/skillproof.git
 cd skillproof
 npm install
 npm run build
@@ -139,6 +139,11 @@ The badge shows the grade and the date of the check. The link opens the full
 scorecard with the raw runs. Replace `owner/skill` with your skill id.
 
 `npx skillproof check ... --badge` prints this snippet for you.
+
+For a local folder (`./my-skill`), the page and badge are not public yet. The
+CLI prints a note in place of the snippet. Add the result JSON to
+`data/results/` and rebuild the site to publish them, or run the check on the
+GitHub skill (`owner/repo`) to get a public page.
 
 ## Platform guides
 

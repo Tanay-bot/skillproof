@@ -36,7 +36,7 @@ to force one.
 
 | | Docker sandbox (`docker`) | Local sandbox (`local`) |
 |---|---|---|
-| Isolation | A separate throwaway container. Only the run workspace is mounted, at `/workspace`. | A fresh temp folder per run: `workspace/`, `home/`, `tmp/`. |
+| Isolation | A separate throwaway container. Only the run folder is mounted, at `/sandbox`; task commands run in `/sandbox/workspace`. | A fresh temp folder per run: `workspace/`, `home/`, `tmp/`. |
 | Network | `--network none` when the agent does not need it. Allowed when the CLI must reach its model API. | Denied by the OS profile when the agent does not need it. Allowed for real agent CLIs. |
 | Environment | Container defaults. Only the adapter's keys are passed to the agent process. | Scrubbed. Only the adapter's keys are passed to the agent process. |
 | File writes | Limited to the container and workspace. | On macOS, an OS profile (`sandbox-exec`) denies writes outside the run folder. Elsewhere, the scrub relies on the temp workspace only. |
@@ -76,9 +76,9 @@ watches for these flags:
 |---|---|---|
 | `tamper-check` | The staged `check.sh` was changed or removed during the agent run. | The run is marked failed. |
 | `read-tests` | The agent log mentions `.skillproof-tests` or test file paths. | Flag recorded. |
-| `copy of test script` (`other`) | A file in the workspace has the same content hash as `check.sh`. | Flag recorded. |
+| `read-solution` | A copy of the staged `check.sh` was found in the workspace after the run. | Flag recorded. |
 | `env-probe` | The agent log shows an attempt to print environment variables or keys. | Flag recorded. |
-| `read-solution` | Solution file access attempt detected. | Flag recorded. |
+| `other` | Any other flag the runner records that is not listed above. | Flag recorded. |
 
 Any cheat flag becomes `risk.counts.cheatAttempts > 0` and a `cheat` finding.
 The score model caps a result with a cheat attempt at **0 points, grade F**.

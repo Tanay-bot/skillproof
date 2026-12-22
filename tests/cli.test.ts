@@ -11,9 +11,9 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateResult } from '../src/schema/index.js';
 import { mergeCheatFlags } from '../src/cli/cheats.js';
-import { parseCheckOptions, parseRuns } from '../src/cli/commands/check.js';
+import { badgeOutput, parseCheckOptions, parseRuns } from '../src/cli/commands/check.js';
 import { UsageError } from '../src/core/errors.js';
-import type { RunRecord, ScanResult } from '../src/core/types.js';
+import type { ResultDocument, RunRecord, ScanResult } from '../src/core/types.js';
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 const cliPath = join(repoRoot, 'src', 'cli', 'index.ts');
@@ -275,13 +275,30 @@ test('check --adapter scripted --json --badge --out produces a valid ResultDocum
     assert.match(res.stderr, /Wrote .*result\.json/);
     assert.match(res.stderr, /Badge\s+https:\/\/skillproof\.dev\/badge\/local\/demo-skill\.svg/);
     assert.match(res.stderr, /Page\s+https:\/\/skillproof\.dev\/s\/local\/demo-skill/);
-    assert.match(res.stderr, /Markdown\s+\[!\[Skillproof badge: [A-F][+-]?\]\(https:\/\/skillproof\.dev\/badge\/local\/demo-skill\.svg\)\]/);
+    // A local id is not published: the CLI prints a note, not a dead markdown snippet.
+    assert.match(res.stderr, /Note\s+Local skill: this badge and page are not live yet\./);
+    assert.match(res.stderr, /Add the result JSON to data\/results\/ and rebuild the site/);
+    assert.ok(!res.stderr.includes('Markdown'), 'local skills get a note, not a markdown snippet');
 
     const written = JSON.parse(readFileSync(outFile, 'utf8')) as Record<string, unknown>;
     assert.deepEqual(written, result);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
+});
+
+test('badgeOutput prints markdown for public ids and a note for local ids', () => {
+  const sample = JSON.parse(readFileSync(join(repoRoot, 'fixtures', 'sample-result.json'), 'utf8')) as ResultDocument;
+  const pub = badgeOutput(sample);
+  assert.deepEqual(pub.map((l) => l.label), ['Badge', 'Page', 'Markdown']);
+  assert.equal(pub[0]!.value, sample.badges.svg);
+  assert.equal(pub[1]!.value, sample.badges.page);
+  assert.equal(pub[2]!.value, `[![Skillproof badge: ${sample.score.grade}](${sample.badges.svg})](${sample.badges.page})`);
+
+  const local = badgeOutput({ ...sample, id: 'local/my-skill' });
+  assert.deepEqual(local.map((l) => l.label), ['Badge', 'Page', 'Note']);
+  assert.match(local[2]!.value, /not live yet/);
+  assert.ok(!local.some((l) => l.value.includes('![')), 'local output must not include a markdown snippet');
 });
 
 test('check default output prints the scorecard and respects --no-color / FORCE_COLOR', () => {
@@ -292,7 +309,7 @@ test('check default output prints the scorecard and respects --no-color / FORCE_
 
     const plain = runCli(args);
     assert.equal(plain.code, 0, plain.stderr);
-    for (const marker of ['SKILLPROOF', 'local/demo-skill', 'Impact', 'Cost', 'Risk', 'Score', 'Grade', 'Verified', 'Simulated run (scripted adapter)', 'Badge', 'Markdown']) {
+    for (const marker of ['SKILLPROOF', 'local/demo-skill', 'Impact', 'Cost', 'Risk', 'Score', 'Grade', 'Verified', 'Simulated run (scripted adapter)', 'Badge', 'Note']) {
       assert.ok(plain.stdout.includes(marker), `scorecard should include ${marker}`);
     }
     assert.ok(!plain.stdout.includes('\u001b'), 'piped output is not a TTY so it must have no ANSI codes');

@@ -228,7 +228,7 @@ alongside only in preview). Written plainly; links to `/docs/scoring/`.
 Index lists pages grouped by `section` with descriptions. Article layout:
 left sidebar (grouped links, current highlighted), content, right TOC (h2/h3
 anchors), prev/next footer, `Edit this page` link to GitHub
-(`https://github.com/skillproof/skillproof/blob/main/docs/<file>`). Markdown
+(`https://github.com/Tanay-bot/skillproof/blob/main/docs/<file>`). Markdown
 support: headings, paragraphs, bold/italic, inline code, fenced code blocks
 (with tiny language label), bullet/ordered lists, tables, blockquotes,
 `> [!NOTE]` / `> [!WARNING]` callouts, links, horizontal rules. External

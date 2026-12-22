@@ -267,7 +267,7 @@ need only bash, Node and git.
 
 ```sh
 npm install
-npm run verify        # typecheck + build + tests (199 tests)
+npm run verify        # typecheck + build + tests (200 tests)
 npm run site:build    # static site -> site/dist (48 pages with the seed data)
 npm run site:dev      # preview on http://127.0.0.1:4173
 npm run seed          # re-run the 30 public skills through the pipeline

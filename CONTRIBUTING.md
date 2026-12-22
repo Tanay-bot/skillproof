@@ -24,7 +24,7 @@ You need Node.js 20.11 or newer, Git, and (optionally) Docker for the Docker
 sandbox.
 
 ```bash
-git clone https://github.com/skillproof/skillproof.git
+git clone https://github.com/Tanay-bot/skillproof.git
 cd skillproof
 npm install
 npm run verify        # typecheck + build + tests

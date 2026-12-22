@@ -98,5 +98,5 @@ value.
 4. Growth loops that follow from real value.
 
 Have an idea? Open a
-[feature request](https://github.com/skillproof/skillproof/issues/new/choose)
+[feature request](https://github.com/Tanay-bot/skillproof/issues/new/choose)
 or a discussion.

@@ -10,7 +10,7 @@ export function siteUrl(): string {
 }
 
 /** GitHub repo of the project. */
-export const REPO_URL = 'https://github.com/skillproof/skillproof';
+export const REPO_URL = 'https://github.com/Tanay-bot/skillproof';
 
 /** Limits that keep result files and terminals readable. */
 export const LOG_LIMIT = 4000;

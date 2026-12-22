@@ -7,11 +7,12 @@ import { join, resolve, sep } from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import * as tar from 'tar';
+import { REPO_URL } from '../core/config.js';
 import { FetchError, SkillFormatError } from '../core/errors.js';
 import { normalizeSubpath } from './locator.js';
 import { findSkillMd } from './validate.js';
 
-const USER_AGENT = 'skillproof/0.1 (+https://github.com/skillproof/skillproof)';
+const USER_AGENT = `skillproof/0.1 (+${REPO_URL})`;
 const API_TIMEOUT_MS = 20_000;
 const DOWNLOAD_TIMEOUT_MS = 180_000;
 const MAX_TARBALL_BYTES = 256 * 1024 * 1024;

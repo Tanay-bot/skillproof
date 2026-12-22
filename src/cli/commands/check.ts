@@ -141,6 +141,33 @@ async function pickTasks(opts: CheckOptions, skill: Parameters<typeof detectCate
   return selectTasks({ category });
 }
 
+export interface BadgeLine {
+  label: 'Badge' | 'Page' | 'Markdown' | 'Note';
+  value: string;
+}
+
+/**
+ * Lines printed by `--badge`. A local skill id (`local/<slug>`) is never
+ * published to the site, so the CLI prints a note instead of a Markdown
+ * snippet that would point to a dead badge and page.
+ */
+export function badgeOutput(result: ResultDocument): BadgeLine[] {
+  const lines: BadgeLine[] = [
+    { label: 'Badge', value: result.badges.svg },
+    { label: 'Page', value: result.badges.page },
+  ];
+  if (result.id.startsWith('local/')) {
+    lines.push({
+      label: 'Note',
+      value:
+        'Local skill: this badge and page are not live yet. Add the result JSON to data/results/ and rebuild the site to publish them, or check the GitHub skill (owner/repo) to get a live page.',
+    });
+  } else {
+    lines.push({ label: 'Markdown', value: badgeMarkdown(result) });
+  }
+  return lines;
+}
+
 export function paintRiskLevel(c: Colors, level: string): string {
   if (level === 'HIGH') return c.red(c.bold(level));
   if (level === 'MEDIUM') return c.yellow(c.bold(level));
@@ -234,9 +261,10 @@ export async function executeCheck(locator: string, raw: CheckRawOptions, runtim
     }
 
     if (opts.badge) {
-      trailing(`${c.bold('Badge')}     ${result.badges.svg}\n`);
-      trailing(`${c.bold('Page')}      ${result.badges.page}\n`);
-      trailing(`${c.bold('Markdown')}  ${badgeMarkdown(result)}\n`);
+      for (const line of badgeOutput(result)) {
+        const pad = ' '.repeat(Math.max(1, 10 - line.label.length));
+        trailing(`${c.bold(line.label)}${pad}${line.value}\n`);
+      }
     }
 
     progress(`Done: ${result.score.total}/100, grade ${result.score.grade} — ${result.score.headline}`);
