@@ -20,10 +20,12 @@ One command, one scorecard, one badge.
   measurement of your skill.
 
 > [!NOTE]
-> **Pre-release note.** v0.1.0 is not yet on npm. The package name is
-> `@tanay-bot/skillproof` (the unscoped `skillproof` name is taken). Until the
-> first release, run the CLI from source. The commands below work the same
-> way; replace `npx @tanay-bot/skillproof` with `node dist/cli/index.js`.
+> **Package name.** v0.1.0 is published on npm as
+> [`@tanay-bot/skillproof`](https://www.npmjs.com/package/@tanay-bot/skillproof).
+> The unscoped `skillproof` name belongs to another package, so always use the
+> scoped name. The commands below need no install.
+
+To run from source instead:
 
 ```bash
 git clone https://github.com/Tanay-bot/skillproof.git

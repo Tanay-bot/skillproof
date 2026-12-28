@@ -10,7 +10,7 @@
 npx @tanay-bot/skillproof check owner/skill
 ```
 
-<p align="center"><strong>Pre-release:</strong> v0.1.0 is not on npm yet. Until the first release, run from source with <code>node dist/cli/index.js</code> (see <a href="docs/quickstart.md">Quickstart</a>).</p>
+<p align="center"><strong>v0.1.0 is on npm:</strong> <a href="https://www.npmjs.com/package/@tanay-bot/skillproof"><code>@tanay-bot/skillproof</code></a>. No install needed; to run from source, see <a href="docs/quickstart.md">Quickstart</a>.</p>
 
 <p align="center">
   <a href="https://tanay-bot.github.io/skillproof/">Live site</a> ·

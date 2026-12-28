@@ -23,14 +23,16 @@ and say so in the caption. Do not cut the line out.
 ### 0:10-0:25 - The command
 
 - **Picture:** Terminal, dark ink background (same palette as the docs).
-  Type: `npx @tanay-bot/skillproof check owner/skill`. Show the short progress lines:
-  fetched, static scan (risk level), running N runs with the adapter.
+  Type: `npx @tanay-bot/skillproof check owner/skill`. Show the short
+  progress lines: fetched, static scan (risk level), running N runs with
+  the adapter.
 - **On-screen text:** "One command. No sign-up."
 - **Caption:** "It pulls the skill, scans it without running it, then runs
   real tasks without and with the skill."
-- **Tip:** If v0.1.0 is not on npm yet, show
-  `node dist/cli/index.js check owner/skill` and note "run from source" in
-  the caption.
+- **Tip:** v0.1.0 is on npm as `@tanay-bot/skillproof`, so the command above
+  works from any folder. To avoid network setup while recording, run
+  `node dist/cli/index.js check owner/skill` from a clone and say "from
+  source" in the caption.
 
 ### 0:25-0:45 - The scorecard
 
@@ -56,7 +58,8 @@ and say so in the caption. Do not cut the line out.
 
 - **Picture:** Leaderboard page with filters, then the terminal prompt.
 - **On-screen text:** "Check your skill in 60 seconds." /
-  `npx @tanay-bot/skillproof check owner/skill` / `[repo link]`
+  `npx @tanay-bot/skillproof check owner/skill` /
+  `https://github.com/Tanay-bot/skillproof`
 - **Caption:** "Free and open source. v0.1."
 
 ## Narration-free option

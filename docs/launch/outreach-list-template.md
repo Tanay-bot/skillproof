@@ -46,12 +46,12 @@ It is an open-source A/B tester and trust badge for AI agent skills. You run
 one command on a skill, and get a scorecard: Impact with a 95% interval,
 Cost, Risk, plus a README badge that links to the raw runs.
 
-Preview link: [site or repo link]
+Preview link: https://tanay-bot.github.io/skillproof/
 One real result to look at: [result page with a real run]
 
 No need to do anything with this. If it is useful for [their audience], the
-raw data and the demo GIF are here: [link]. I can answer questions by email
-or here.
+raw data and the demo GIF are here: https://github.com/Tanay-bot/skillproof.
+I can answer questions by email or here.
 
 Thanks,
 [your name]

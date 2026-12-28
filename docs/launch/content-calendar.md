@@ -3,6 +3,11 @@
 Rule for every piece: **lead with a finding, not with our tool.** The tool is
 the proof.
 
+Live links: repo https://github.com/Tanay-bot/skillproof · site
+https://tanay-bot.github.io/skillproof/ · demo GIF
+https://tanay-bot.github.io/skillproof/assets/demo.gif · result schema
+https://tanay-bot.github.io/skillproof/schema/result.schema.json
+
 Each piece is made to be shared, not just read. If a piece cannot start with
 a number or a surprising fact from real runs, wait until a real run gives it
 one. Simulated preview data never appears in a post as a finding.
@@ -66,8 +71,9 @@ strong enough to stand alone.
 - [ ] Every number has a source: a real run, a linked result page, or an
       external study named as external.
 - [ ] No simulated number is presented as a measurement.
-- [ ] The command is exact: `npx @tanay-bot/skillproof check owner/skill` (or the
-      from-source path while v0.1.0 is not on npm).
+- [ ] The command is exact: `npx @tanay-bot/skillproof check owner/skill`
+      (v0.1.0 is on npm as `@tanay-bot/skillproof`; the from-source path
+      `node dist/cli/index.js check owner/skill` also works).
 - [ ] The post says what is uncertain (CI width, N, one model, one day).
 - [ ] There is one clear next step: check your skill, or read the raw runs.
 - [ ] No emoji, no hype words, no fake urgency.

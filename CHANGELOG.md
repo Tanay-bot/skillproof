@@ -8,6 +8,11 @@ semantic versioning with the roadmap in [ROADMAP.md](ROADMAP.md).
 
 ### Added
 
+- **npm release**: `@tanay-bot/skillproof@0.1.0` is published on npm
+  (https://www.npmjs.com/package/@tanay-bot/skillproof), so
+  `npx @tanay-bot/skillproof ...` runs from any folder. The CLI `bin` path is
+  `dist/cli/index.js`, and `repository.url` uses npm's normalized
+  `git+https://github.com/Tanay-bot/skillproof.git` form.
 - **Live site**: GitHub Pages deployment at
   `https://tanay-bot.github.io/skillproof/`. The Pages workflow deploys on
   every push to `main` and reads the deployed base URL from

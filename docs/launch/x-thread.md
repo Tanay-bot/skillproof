@@ -95,7 +95,7 @@ Only want the safety scan? It runs offline, with no key:
 
 npx @tanay-bot/skillproof scan ./my-skill
 
-[v0.1.0 is not on npm yet: run from source today, link in the next post.]
+v0.1.0 is on npm: https://www.npmjs.com/package/@tanay-bot/skillproof
 ```
 
 **Post 8 (the leaderboard)**
@@ -109,7 +109,7 @@ Raw runs on every page.
 
 The leaderboard in this preview is seeded with real public skills through an
 offline simulator and labeled "demo". Real checks replace the rows.
-[link]
+https://tanay-bot.github.io/skillproof/leaderboard/
 ```
 
 **Post 9 (caveats + ask)**
@@ -123,7 +123,7 @@ What is honest about v0.1:
 - 25 tasks today: coding, testing, docs, git, review.
 
 Does your skill pass? Check it, then tell us what the card gets wrong.
-[repo link]
+https://github.com/Tanay-bot/skillproof
 ```
 
 ---

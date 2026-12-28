@@ -26,13 +26,13 @@ skills and [one real finding, for example: [X] showed no clear effect, and
 [Y] reached the network]. Every result ships with its raw runs and a
 confidence interval.
 
-Results: [link to the results page or GitHub repo]
+Results: https://tanay-bot.github.io/skillproof/leaderboard/
 
 If it is useful, I can send a short excerpt or answer questions by email.
 
 Thanks for reading,
 [your name]
-Skillproof - [site link]
+Skillproof - https://tanay-bot.github.io/skillproof/
 ```
 
 ## Rules

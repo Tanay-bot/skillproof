@@ -151,7 +151,7 @@ Example badge line for a README:
 
 ```js
 import { readFileSync } from 'node:fs';
-import { validateResult } from 'skillproof';
+import { validateResult } from '@tanay-bot/skillproof';
 
 const doc = JSON.parse(readFileSync('result.json', 'utf8'));
 const { valid, errors } = validateResult(doc);
@@ -162,7 +162,8 @@ if (!valid) {
 console.log('valid result', doc.id, doc.score.grade);
 ```
 
-While v0.1 is pre-release, import from the built package instead:
+In a project that has `@tanay-bot/skillproof` installed, import it by
+package name. In this repo (from source), import from the built package:
 
 ```js
 import { validateResult } from './dist/schema/index.js';

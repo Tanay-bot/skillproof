@@ -8,7 +8,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Tanay-bot/skillproof.git"
+    "url": "git+https://github.com/Tanay-bot/skillproof.git"
   },
   "homepage": "https://tanay-bot.github.io/skillproof/",
   "bugs": {
@@ -16,7 +16,7 @@
   },
   "type": "module",
   "bin": {
-    "skillproof": "./dist/cli/index.js"
+    "skillproof": "dist/cli/index.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

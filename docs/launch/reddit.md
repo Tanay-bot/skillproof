@@ -52,10 +52,11 @@ Honest notes:
 - The leaderboard in the repo right now is preview data from an offline
   simulator and is labeled "demo". I did not want to fake real numbers or
   spend other people's keys to fill a table.
-- v0.1.0 is not on npm yet: [npm link OR "run from source, link here"].
+- v0.1.0 is on npm: https://www.npmjs.com/package/@tanay-bot/skillproof.
 
 I would love feedback from people who write skills: are the five Claude Code
-tasks fair? What does the scorecard get wrong? [repo link]
+tasks fair? What does the scorecard get wrong?
+https://github.com/Tanay-bot/skillproof
 ```
 
 ---
@@ -80,8 +81,9 @@ The part this sub may care about:
   shell access, network calls, file writes, secret reads, prompt injection
   and obfuscated code. No key, no network, under a second for a normal skill.
 - `check` runs a real A/B test and keeps every raw run in a JSON file. The
-  result format is a published JSON Schema. The site is static HTML; there is
-  no database and no backend.
+  result format is a published JSON Schema. The site
+  (https://tanay-bot.github.io/skillproof/) is static HTML; there is no
+  database and no backend.
 - The runner uses Docker when the daemon is up, and a local sandbox otherwise
   (on macOS with sandbox-exec, a scrubbed env and process-group timeouts).
   Docker is the stronger boundary; the local mode is best effort and the docs
@@ -100,7 +102,8 @@ and documented - that is a good first contribution.
   npx @tanay-bot/skillproof scan ./my-skill
   npx @tanay-bot/skillproof check ./my-skill --runs 10
 
-Repo: [link]. Feedback on the risk rules and the sandbox is welcome.
+Repo: https://github.com/Tanay-bot/skillproof. Feedback on the risk rules and
+the sandbox is welcome.
 ```
 
 Note: do not claim a local-model adapter exists. It does not in v0.1.
@@ -140,10 +143,10 @@ Two honest limits:
 - The leaderboard in the preview is seeded through an offline simulator and
   labeled "demo". Real runs with your Cursor key replace those rows.
 
-v0.1.0 is not on npm yet: [npm link or "run from source"].
+v0.1.0 is on npm: https://www.npmjs.com/package/@tanay-bot/skillproof.
 
 I want to make the Cursor adapter solid, so I am mostly asking: does it work
-on your machine, and what breaks? [repo link]
+on your machine, and what breaks? https://github.com/Tanay-bot/skillproof
 ```
 
 ---

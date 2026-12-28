@@ -11,8 +11,9 @@ We built Skillproof, an open-source A/B tester and trust badge for agent
 skills: it runs a skill with and without it on real tasks and prints Impact,
 Cost and Risk with a 95% interval, plus an offline safety scan.
 
-Try it on a skill: npx @tanay-bot/skillproof check owner/skill (or npx @tanay-bot/skillproof scan
-./my-skill offline, no key). Feedback welcome: [repo link]
+Try it on a skill: npx @tanay-bot/skillproof check owner/skill (or
+npx @tanay-bot/skillproof scan ./my-skill offline, no key). Feedback welcome:
+https://github.com/Tanay-bot/skillproof
 
 Note: the preview leaderboard rows are from the offline simulator and marked
 "demo"; real results replace them.
@@ -28,7 +29,7 @@ README badge that links to the raw runs.
   npx @tanay-bot/skillproof check ./my-skill --runs 10
 
 It is v0.1 and free. I would love to see your scorecard and hear what the
-card gets wrong: [repo link]
+card gets wrong: https://github.com/Tanay-bot/skillproof
 ```
 
 ## Template C - for local-model / tooling channels
@@ -41,15 +42,17 @@ simulator for demos.
 
   npx @tanay-bot/skillproof scan ./my-skill
 
-Looking for feedback on the sandbox and risk rules: [repo link]
+Looking for feedback on the sandbox and risk rules:
+https://github.com/Tanay-bot/skillproof
 ```
 
 ## Template D - one-liner reply (when someone asks "how do I know a skill is safe?")
 
 ```text
-You can run a static risk scan offline before installing: npx @tanay-bot/skillproof scan
-owner/skill. It reads the files without running them and lists shell access,
-network calls, file writes and secret reads. [repo link]
+You can run a static risk scan offline before installing:
+npx @tanay-bot/skillproof scan owner/skill. It reads the files without
+running them and lists shell access, network calls, file writes and secret
+reads. https://github.com/Tanay-bot/skillproof
 ```
 
 ## Where to post
@@ -63,7 +66,8 @@ network calls, file writes and secret reads. [repo link]
 
 ## Notes
 
-- Do not claim npm availability until v0.1.0 is published. Until then add:
-  "Not on npm yet - run from source: [repo link]".
+- v0.1.0 is published on npm as `@tanay-bot/skillproof`
+  (https://www.npmjs.com/package/@tanay-bot/skillproof). The commands in the
+  templates work as written.
 - Never paste simulated scorecard numbers as if they were a real skill's
   result.

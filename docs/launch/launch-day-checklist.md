@@ -1,5 +1,11 @@
 # Launch-day checklist
 
+Repo: https://github.com/Tanay-bot/skillproof · Live site:
+https://tanay-bot.github.io/skillproof/ · npm:
+https://www.npmjs.com/package/@tanay-bot/skillproof · Demo GIF:
+https://tanay-bot.github.io/skillproof/assets/demo.gif · Result schema:
+https://tanay-bot.github.io/skillproof/schema/result.schema.json
+
 Launch window: Monday or Tuesday, 13:00-15:00 UTC. Avoid US holidays and big
 AI conference days. Why: the launch window is short. One study of Hacker
 News launches found that 92% of the star effect is gone in 48 hours. Most
@@ -9,9 +15,8 @@ stars arrive in the first days.
 
 ### Product and proof
 
-- [ ] Publish v0.1.0 to npm as `@tanay-bot/skillproof` with `npm publish`
-      (the package sets public access), or decide to launch from source and
-      say so.
+- [x] Publish v0.1.0 to npm as `@tanay-bot/skillproof` (done; the package sets
+      public access): https://www.npmjs.com/package/@tanay-bot/skillproof
 - [ ] Run one real check per adapter on a real public skill. Save the JSON
       and the scorecard text: `--adapter claude-code`, `codex`, `cursor`,
       `opencode`.
@@ -42,7 +47,8 @@ stars arrive in the first days.
       (`/docs/quickstart/`), scoring live (`/docs/scoring/`), method page
       live (`/method/`).
 - [ ] 10+ good first issues open and labeled
-      (`docs/good-first-issues.md`).
+      ([15 open](https://github.com/Tanay-bot/skillproof/issues?q=label%3A%22good+first+issue%22),
+      `docs/good-first-issues.md`).
 - [ ] Issue templates, PR template, CONTRIBUTING, CODE_OF_CONDUCT, LICENSE,
       ROADMAP public.
 

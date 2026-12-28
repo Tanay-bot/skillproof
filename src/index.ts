@@ -1,7 +1,7 @@
 /**
  * Skillproof — public library API.
  *
- *   import { fetchSkill, scanSkill, runCheck, scoreResult, buildResult } from 'skillproof';
+ *   import { fetchSkill, scanSkill, runCheck, scoreResult, buildResult } from '@tanay-bot/skillproof';
  *
  * The CLI (`skillproof check|scan|adapters`) is the main interface; this entry
  * exposes the same modules for scripts, CI jobs and marketplaces.

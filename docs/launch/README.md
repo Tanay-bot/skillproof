@@ -34,13 +34,11 @@ here is written for copy-paste. Nothing here asks for upvotes or stars.
   sandbox (with `sandbox-exec` on macOS). The Docker provider exists; test it
   once on a machine with a running Docker daemon and say so in the launch
   post.
-- **v0.1.0 is not on npm yet.** Until the first release,
-  `npx @tanay-bot/skillproof` resolves nothing. The unscoped name
-  `skillproof` on npm belongs to another package, so the package is scoped to
-  `@tanay-bot/skillproof`. Docs use `node dist/cli/index.js` for the
-  from-source path. Publish the package before launch day with `npm publish`
-  (public access is set in `package.json`), or say plainly in the post that
-  the CLI runs from source today.
+- **v0.1.0 is published on npm** as `@tanay-bot/skillproof`:
+  https://www.npmjs.com/package/@tanay-bot/skillproof. `npx @tanay-bot/skillproof`
+  works from any folder. The unscoped name `skillproof` on npm belongs to
+  another package, so always use the scoped name. Docs also keep the
+  `node dist/cli/index.js` from-source path.
 
 Replace every `[placeholder]` with a number from a real run before you post.
 
@@ -62,6 +60,13 @@ Replace every `[placeholder]` with a number from a real run before you post.
 Assets live outside this folder: `README.md` (the repo product page),
 `docs/assets/demo.gif` (30-second demo), `site/dist/` (leaderboard and result
 pages), `docs/good-first-issues.md` (15 starter issues).
+
+Live links: repo https://github.com/Tanay-bot/skillproof · site
+https://tanay-bot.github.io/skillproof/ · npm
+https://www.npmjs.com/package/@tanay-bot/skillproof · demo GIF
+https://tanay-bot.github.io/skillproof/assets/demo.gif · result schema
+https://tanay-bot.github.io/skillproof/schema/result.schema.json · good first
+issues https://github.com/Tanay-bot/skillproof/issues?q=label%3A%22good+first+issue%22
 
 ## Timeline at a glance
 

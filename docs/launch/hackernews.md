@@ -70,7 +70,8 @@ What is ready today: the CLI (check, scan, adapters), 25 tasks, four adapters
 badge, and a static leaderboard and result pages.
 
 What is not ready, plainly:
-- This is v0.1. [On npm / Not on npm yet - run from source]. No accounts.
+- This is v0.1. On npm: https://www.npmjs.com/package/@tanay-bot/skillproof.
+  No accounts.
   Every result is "quick"; the certified tier is planned for v0.3.
 - The result I link today is from a real run: [owner/skill, date, model,
   scorecard summary]. The preview leaderboard rows are from an offline
@@ -83,9 +84,10 @@ What is not ready, plainly:
 - I built this. The method is public, the tasks are plain files in the repo,
   and the score formula is documented.
 
-Demo GIF: [link to docs/assets/demo.gif]
-Repo: [repo link]
-Result format (JSON Schema): [link to schema/result.schema.json]
+Live site: https://tanay-bot.github.io/skillproof/
+Demo GIF: https://tanay-bot.github.io/skillproof/assets/demo.gif
+Repo: https://github.com/Tanay-bot/skillproof
+Result format (JSON Schema): https://tanay-bot.github.io/skillproof/schema/result.schema.json
 
 I would like feedback on three things: the A/B method, the bundled tasks,
 and the risk rules. What would make the scorecard trustworthy to you?
