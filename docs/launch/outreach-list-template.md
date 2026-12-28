@@ -34,8 +34,9 @@ name,handle_or_url,audience,why_relevant,send_date,status,reply
 
 ## The one-day-before note
 
-Send 24 hours before launch. Short. One link. No ask for a post, just a heads
-up in case they want to look before everyone else.
+Send 24 hours before launch. Short. No ask for a post, just a heads up in
+case they want to look before everyone else. Keep it to three links at most:
+the preview, one real result, and the repo.
 
 ```text
 Hi [name],

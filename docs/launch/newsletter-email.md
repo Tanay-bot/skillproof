@@ -1,7 +1,7 @@
 # Email to newsletter authors
 
 Send after the real runs are in and the site shows at least one real result.
-One email per writer. No tracking pixels, no attachments, one link.
+One email per writer. No tracking pixels, no attachments, one main link.
 
 ## Subject options
 
@@ -39,7 +39,8 @@ Skillproof - https://tanay-bot.github.io/skillproof/
 
 - Put the real finding in the subject only if a real run produced it. Use the
   first subject until then.
-- One link. Do not send the launch kit or three attachments.
+- One main link: the results page. The site URL in the signature is fine. Do
+  not send the launch kit or three attachments.
 - Personalize the first line. If you have not read the newsletter, do not
   send the email.
 - Do not follow up more than once, and only if they reply or if you have a

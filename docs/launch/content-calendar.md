@@ -72,7 +72,7 @@ strong enough to stand alone.
       external study named as external.
 - [ ] No simulated number is presented as a measurement.
 - [ ] The command is exact: `npx @tanay-bot/skillproof check owner/skill`
-      (v0.1.0 is on npm as `@tanay-bot/skillproof`; the from-source path
+      (v0.1.1 is on npm as `@tanay-bot/skillproof`; the from-source path
       `node dist/cli/index.js check owner/skill` also works).
 - [ ] The post says what is uncertain (CI width, N, one model, one day).
 - [ ] There is one clear next step: check your skill, or read the raw runs.

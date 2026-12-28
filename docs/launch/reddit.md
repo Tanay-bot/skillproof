@@ -52,7 +52,7 @@ Honest notes:
 - The leaderboard in the repo right now is preview data from an offline
   simulator and is labeled "demo". I did not want to fake real numbers or
   spend other people's keys to fill a table.
-- v0.1.0 is on npm: https://www.npmjs.com/package/@tanay-bot/skillproof.
+- v0.1.1 is on npm: https://www.npmjs.com/package/@tanay-bot/skillproof.
 
 I would love feedback from people who write skills: are the five Claude Code
 tasks fair? What does the scorecard get wrong?
@@ -143,7 +143,7 @@ Two honest limits:
 - The leaderboard in the preview is seeded through an offline simulator and
   labeled "demo". Real runs with your Cursor key replace those rows.
 
-v0.1.0 is on npm: https://www.npmjs.com/package/@tanay-bot/skillproof.
+v0.1.1 is on npm: https://www.npmjs.com/package/@tanay-bot/skillproof.
 
 I want to make the Cursor adapter solid, so I am mostly asking: does it work
 on your machine, and what breaks? https://github.com/Tanay-bot/skillproof

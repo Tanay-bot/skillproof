@@ -3,23 +3,23 @@
 <p align="center"><strong>A test suite and trust badge for AI agent skills.</strong></p>
 
 <p align="center">
-  <img src="docs/assets/demo.gif" alt="30-second demo: run npx @tanay-bot/skillproof check on a skill, read the scorecard, and put the badge in a README" width="880">
+  <img src="https://tanay-bot.github.io/skillproof/assets/demo.gif" alt="30-second demo: run npx @tanay-bot/skillproof check on a skill, read the scorecard, and put the badge in a README" width="880">
 </p>
 
 ```sh
 npx @tanay-bot/skillproof check owner/skill
 ```
 
-<p align="center"><strong>v0.1.0 is on npm:</strong> <a href="https://www.npmjs.com/package/@tanay-bot/skillproof"><code>@tanay-bot/skillproof</code></a>. No install needed; to run from source, see <a href="docs/quickstart.md">Quickstart</a>.</p>
+<p align="center"><strong>v0.1.1 is on npm:</strong> <a href="https://www.npmjs.com/package/@tanay-bot/skillproof"><code>@tanay-bot/skillproof</code></a>. No install needed; to run from source, see <a href="https://tanay-bot.github.io/skillproof/docs/quickstart/">Quickstart</a>.</p>
 
 <p align="center">
   <a href="https://tanay-bot.github.io/skillproof/">Live site</a> ·
-  <a href="docs/quickstart.md">Quickstart</a> ·
-  <a href="docs/how-it-works.md">How it works</a> ·
-  <a href="docs/scoring.md">Scoring</a> ·
-  <a href="docs/scan-rules.md">Scan rules</a> ·
-  <a href="ROADMAP.md">Roadmap</a> ·
-  <a href="docs/launch/README.md">Launch kit</a>
+  <a href="https://tanay-bot.github.io/skillproof/docs/quickstart/">Quickstart</a> ·
+  <a href="https://tanay-bot.github.io/skillproof/docs/how-it-works/">How it works</a> ·
+  <a href="https://tanay-bot.github.io/skillproof/docs/scoring/">Scoring</a> ·
+  <a href="https://tanay-bot.github.io/skillproof/docs/scan-rules/">Scan rules</a> ·
+  <a href="https://github.com/Tanay-bot/skillproof/blob/main/ROADMAP.md">Roadmap</a> ·
+  <a href="https://github.com/Tanay-bot/skillproof/blob/main/docs/launch/README.md">Launch kit</a>
 </p>
 
 ---
@@ -77,8 +77,8 @@ Rules for the **Skillproof Score** (0–100) and grade:
 - The raw numbers are always shown. The score never hides the data.
 - If the 95% interval includes zero, the result is **"no clear effect"**. We say so.
 
-The full model, formulas and caps are in [docs/scoring.md](docs/scoring.md) and
-in code at [`src/score/`](src/score/).
+The full model, formulas and caps are in [docs/scoring.md](https://tanay-bot.github.io/skillproof/docs/scoring/) and
+in code at [`src/score/`](https://github.com/Tanay-bot/skillproof/tree/main/src/score).
 
 ## Why A/B tests and not a rubric
 
@@ -178,7 +178,7 @@ binary and oversized files.
 - Rule families: shell (`SHELL`), destructive system commands (`DEST`), network
   (`NET`), file writes (`FS`), secrets and exfiltration (`SEC`), prompt injection
   (`INJ`), obfuscation (`OBF`), hygiene (`HYG`), plus runtime `CHEAT` flags.
-- All 18 static rules, severities and thresholds: [docs/scan-rules.md](docs/scan-rules.md).
+- All 18 static rules, severities and thresholds: [docs/scan-rules.md](https://tanay-bot.github.io/skillproof/docs/scan-rules/).
 - A static scan is a map of capabilities, not a proof of safety. A skill that
   passes the scan can still fail the A/B test, and the other way round.
 
@@ -195,14 +195,14 @@ agent looks for it and reads usage from the agent's own JSON output.
 | `opencode` | OpenCode (`opencode`) | `.opencode/skills/` | provider key (`OPENCODE_API_KEY`, `ANTHROPIC_API_KEY`, …) | `--standalone --format json`; sums `step_finish` tokens and cost |
 | `scripted` | Offline simulator | `.skillproof-skill/` | none | For demos, tests and preview data only; `simulated: true` |
 
-Details and platform guides: [Claude Code](docs/claude-code.md) ·
-[Codex](docs/codex.md) · [Cursor](docs/cursor.md) · [OpenCode](docs/opencode.md).
+Details and platform guides: [Claude Code](https://tanay-bot.github.io/skillproof/docs/claude-code/) ·
+[Codex](https://tanay-bot.github.io/skillproof/docs/codex/) · [Cursor](https://tanay-bot.github.io/skillproof/docs/cursor/) · [OpenCode](https://tanay-bot.github.io/skillproof/docs/opencode/).
 
 ## The badge
 
 <p>
-  <img src="docs/assets/badge-example.svg" alt="Skillproof badge example: grade A, checked 2026-12-22, demo" height="28">
-  <img src="docs/assets/badge-example-b.svg" alt="Skillproof badge example: grade B, checked 2026-12-22, demo" height="28">
+  <img src="https://raw.githubusercontent.com/Tanay-bot/skillproof/main/docs/assets/badge-example.svg" alt="Skillproof badge example: grade A, checked 2026-12-22, demo" height="28">
+  <img src="https://raw.githubusercontent.com/Tanay-bot/skillproof/main/docs/assets/badge-example-b.svg" alt="Skillproof badge example: grade B, checked 2026-12-22, demo" height="28">
 </p>
 
 One line of markdown, a reproducible command behind it:
@@ -225,10 +225,10 @@ The leaderboard is a static site ranked by **measured Impact** (delta success
 in percentage points), with the score and risk visible. Filters: category,
 agent, risk level. No install counts, no star counts in the ranking. The
 ranking rule is public: the Method page on the site (`/method/`) and
-[`docs/scoring.md`](docs/scoring.md).
+[`docs/scoring.md`](https://tanay-bot.github.io/skillproof/docs/scoring/).
 
 - 30 real public skills across 6 owners (anthropics, obra, mattpocock,
-  addyosmani, vercel-labs, cloudflare) are seeded in [`data/results/`](data/results/).
+  addyosmani, vercel-labs, cloudflare) are seeded in [`data/results/`](https://github.com/Tanay-bot/skillproof/tree/main/data/results).
 - **Preview data notice:** in this repository the seeded rows were produced
   with the offline simulator (`engine.simulated: true`), because no model API
   keys were used during the build. The risk numbers come from real static scans
@@ -243,7 +243,7 @@ ranking rule is public: the Method page on the site (`/method/`) and
 - No payment.
 - No auto-fixing of skills.
 - No "certified" tier yet. Certified checks (N = 10, pinned models, signed
-  results, holdout tasks) are [roadmap v0.3](ROADMAP.md). Every v0.1 result is
+  results, holdout tasks) are [roadmap v0.3](https://github.com/Tanay-bot/skillproof/blob/main/ROADMAP.md). Every v0.1 result is
   `tier: "quick"`.
 - No judgement of a skill's idea. It measures execution only.
 - No conflicting-skill tests (two skills together) and no CI gate yet. Those are
@@ -284,7 +284,7 @@ Useful entry points:
 
 | Path | What it is |
 |---|---|
-| `src/core/` | shared types, config, errors, utilities; contracts in [docs/CONTRACTS.md](docs/CONTRACTS.md) |
+| `src/core/` | shared types, config, errors, utilities; contracts in [docs/CONTRACTS.md](https://github.com/Tanay-bot/skillproof/blob/main/docs/CONTRACTS.md) |
 | `src/fetch/` | GitHub tarball + local loader, Agent Skills format validation |
 | `src/scan/` | static scanner, rule catalog, redaction, risk model |
 | `src/tasks/` + `tasks/` | task loader and 25 bundled tasks (setup, check, reference fix) |
@@ -293,13 +293,13 @@ Useful entry points:
 | `src/report/` + `src/schema/` | scorecard text, SVG badge, result builder, JSON Schema validation |
 | `src/cli/` | the `skillproof` command |
 | `schema/result.schema.json` | published result format, schema 1.0 |
-| `site/` | static site generator and design system ([docs/DESIGN.md](docs/DESIGN.md)) |
+| `site/` | static site generator and design system ([docs/DESIGN.md](https://github.com/Tanay-bot/skillproof/blob/main/docs/DESIGN.md)) |
 | `data/results/` | published result JSON files (the leaderboard rows) |
 | `docs/` | guides, launch kit, plan and contracts |
 
-Contributing: read [CONTRIBUTING.md](CONTRIBUTING.md) and
-[docs/tasks.md](docs/tasks.md). Good first issues are listed in
-[docs/good-first-issues.md](docs/good-first-issues.md).
+Contributing: read [CONTRIBUTING.md](https://github.com/Tanay-bot/skillproof/blob/main/CONTRIBUTING.md) and
+[docs/tasks.md](https://tanay-bot.github.io/skillproof/docs/tasks/). Good first issues are listed in
+[docs/good-first-issues.md](https://tanay-bot.github.io/skillproof/docs/good-first-issues/).
 
 ## Roadmap
 
@@ -312,7 +312,7 @@ Contributing: read [CONTRIBUTING.md](CONTRIBUTING.md) and
 - **v0.5**: CI gate (`--min-score`).
 - **Later**: public API for marketplaces.
 
-See [ROADMAP.md](ROADMAP.md) for details.
+See [ROADMAP.md](https://github.com/Tanay-bot/skillproof/blob/main/ROADMAP.md) for details.
 
 ## Contributors
 
@@ -321,6 +321,6 @@ request, or ask for an invite to the contributor wall.
 
 ## License
 
-[MIT](LICENSE) © 2026 Skillproof contributors.
+[MIT](https://github.com/Tanay-bot/skillproof/blob/main/LICENSE) © 2026 Skillproof contributors.
 
 Measure, do not judge.

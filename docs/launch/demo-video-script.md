@@ -29,7 +29,7 @@ and say so in the caption. Do not cut the line out.
 - **On-screen text:** "One command. No sign-up."
 - **Caption:** "It pulls the skill, scans it without running it, then runs
   real tasks without and with the skill."
-- **Tip:** v0.1.0 is on npm as `@tanay-bot/skillproof`, so the command above
+- **Tip:** v0.1.1 is on npm as `@tanay-bot/skillproof`, so the command above
   works from any folder. To avoid network setup while recording, run
   `node dist/cli/index.js check owner/skill` from a clone and say "from
   source" in the caption.

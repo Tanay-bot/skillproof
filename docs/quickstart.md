@@ -20,7 +20,7 @@ One command, one scorecard, one badge.
   measurement of your skill.
 
 > [!NOTE]
-> **Package name.** v0.1.0 is published on npm as
+> **Package name.** v0.1.1 is published on npm as
 > [`@tanay-bot/skillproof`](https://www.npmjs.com/package/@tanay-bot/skillproof).
 > The unscoped `skillproof` name belongs to another package, so always use the
 > scoped name. The commands below need no install.

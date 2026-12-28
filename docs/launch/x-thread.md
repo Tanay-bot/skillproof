@@ -95,7 +95,7 @@ Only want the safety scan? It runs offline, with no key:
 
 npx @tanay-bot/skillproof scan ./my-skill
 
-v0.1.0 is on npm: https://www.npmjs.com/package/@tanay-bot/skillproof
+v0.1.1 is on npm: https://www.npmjs.com/package/@tanay-bot/skillproof
 ```
 
 **Post 8 (the leaderboard)**
@@ -130,6 +130,8 @@ https://github.com/Tanay-bot/skillproof
 
 ## Posting notes
 
+- Post 6: `[badge image]` means attach a picture of a badge from a real run.
+  Do not use a simulated demo badge.
 - If you have no real result yet, skip the specific numbers in post 4 and
   show the shape of the scorecard from `docs/quickstart.md`, marked as an
   example. Never present simulated numbers as a real skill's result.

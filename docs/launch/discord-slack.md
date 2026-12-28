@@ -66,7 +66,7 @@ reads. https://github.com/Tanay-bot/skillproof
 
 ## Notes
 
-- v0.1.0 is published on npm as `@tanay-bot/skillproof`
+- v0.1.1 is published on npm as `@tanay-bot/skillproof`
   (https://www.npmjs.com/package/@tanay-bot/skillproof). The commands in the
   templates work as written.
 - Never paste simulated scorecard numbers as if they were a real skill's

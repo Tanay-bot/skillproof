@@ -4,11 +4,11 @@ All notable changes to Skillproof are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 semantic versioning with the roadmap in [ROADMAP.md](ROADMAP.md).
 
-## [Unreleased]
+## [0.1.1] — 2026-12-28
 
 ### Added
 
-- **npm release**: `@tanay-bot/skillproof@0.1.0` is published on npm
+- **npm release**: `@tanay-bot/skillproof@0.1.1` is published on npm
   (https://www.npmjs.com/package/@tanay-bot/skillproof), so
   `npx @tanay-bot/skillproof ...` runs from any folder. The CLI `bin` path is
   `dist/cli/index.js`, and `repository.url` uses npm's normalized
@@ -21,6 +21,9 @@ semantic versioning with the roadmap in [ROADMAP.md](ROADMAP.md).
   generator prefixes root-absolute URLs in HTML and CSS, rebases stored badge
   and result links, and the preview server serves the build under the same
   prefix.
+- **Launch kit links**: drafts in `docs/launch/` now use the live repo, site,
+  npm, demo GIF, schema and good-first-issue URLs. Numeric and real-run
+  placeholders stay until real runs exist.
 
 ### Changed
 
@@ -35,6 +38,14 @@ semantic versioning with the roadmap in [ROADMAP.md](ROADMAP.md).
   `https://tanay-bot.github.io/skillproof`, so CLI scorecards, badges, seeded
   results and docs link to the live site. Set `SKILLPROOF_SITE_URL` to use a
   custom domain.
+
+### Fixed
+
+- npm package page README now links the demo GIF, badge examples, docs and repo
+  files with live-site or GitHub URLs, so they resolve on npm, and the stale
+  "not on npm yet" note is gone. `bin` is `dist/cli/index.js` and
+  `repository.url` is the `git+https://` form npm expects, so npm publish keeps
+  the CLI executable.
 
 ## [0.1.0] — 2026-12-22
 

@@ -34,7 +34,7 @@ here is written for copy-paste. Nothing here asks for upvotes or stars.
   sandbox (with `sandbox-exec` on macOS). The Docker provider exists; test it
   once on a machine with a running Docker daemon and say so in the launch
   post.
-- **v0.1.0 is published on npm** as `@tanay-bot/skillproof`:
+- **v0.1.1 is published on npm** as `@tanay-bot/skillproof`:
   https://www.npmjs.com/package/@tanay-bot/skillproof. `npx @tanay-bot/skillproof`
   works from any folder. The unscoped name `skillproof` on npm belongs to
   another package, so always use the scoped name. Docs also keep the

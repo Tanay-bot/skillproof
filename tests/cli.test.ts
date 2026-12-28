@@ -86,7 +86,8 @@ Use this skill when you need a careful, step-by-step fix for a bug or a failing 
 test('--version and --help print cleanly and exit 0', () => {
   const version = runCli(['--version']);
   assert.equal(version.code, 0);
-  assert.equal(version.stdout.trim(), '0.1.0');
+  const pkg = JSON.parse(readFileSync(join(repoRoot, 'package.json'), 'utf8')) as { version: string };
+  assert.equal(version.stdout.trim(), pkg.version);
 
   const help = runCli(['--help']);
   assert.equal(help.code, 0);
