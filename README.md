@@ -11,6 +11,7 @@ npx skillproof check owner/skill
 ```
 
 <p align="center">
+  <a href="https://tanay-bot.github.io/skillproof/">Live site</a> ·
   <a href="docs/quickstart.md">Quickstart</a> ·
   <a href="docs/how-it-works.md">How it works</a> ·
   <a href="docs/scoring.md">Scoring</a> ·
@@ -203,7 +204,7 @@ Details and platform guides: [Claude Code](docs/claude-code.md) ·
 One line of markdown, a reproducible command behind it:
 
 ```md
-[![Skillproof badge: A](https://skillproof.dev/badge/vercel-labs/web-design-guidelines.svg)](https://skillproof.dev/s/vercel-labs/web-design-guidelines)
+[![Skillproof badge: A](https://tanay-bot.github.io/skillproof/badge/vercel-labs/web-design-guidelines.svg)](https://tanay-bot.github.io/skillproof/s/vercel-labs/web-design-guidelines)
 ```
 
 - Small, flat SVG with the grade and the date. Readable at 1× on light and dark
@@ -267,7 +268,7 @@ need only bash, Node and git.
 
 ```sh
 npm install
-npm run verify        # typecheck + build + tests (200 tests)
+npm run verify        # typecheck + build + tests (206 tests)
 npm run site:build    # static site -> site/dist (48 pages with the seed data)
 npm run site:dev      # preview on http://127.0.0.1:4173
 npm run seed          # re-run the 30 public skills through the pipeline

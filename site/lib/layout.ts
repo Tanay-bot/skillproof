@@ -7,6 +7,8 @@ import type { DocPage } from './data.js';
 
 export interface Chrome {
   baseUrl: string;
+  /** Path prefix when the site is served from a subpath, e.g. "/skillproof". Empty at a domain root. */
+  basePath: string;
   repoUrl: string;
   docs: DocPage[];
   hasDemoGif: boolean;
@@ -135,6 +137,7 @@ export function layout(meta: PageMeta, body: string, chrome: Chrome): string {
     `<head>`,
     `  <meta charset="utf-8">`,
     `  <meta name="viewport" content="width=device-width, initial-scale=1">`,
+    `  <meta name="skillproof-base" content="${escapeHtml(chrome.basePath)}">`,
     `  <title>${escapeHtml(title)}</title>`,
     `  <meta name="description" content="${desc}">`,
     meta.noindex ? `  <meta name="robots" content="noindex">` : '',

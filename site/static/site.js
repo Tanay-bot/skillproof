@@ -100,6 +100,10 @@
   }
   if (!Array.isArray(rows) || rows.length === 0) return;
 
+  /* The generator sets this meta value when the site is served from a subpath. */
+  var baseMeta = document.querySelector('meta[name="skillproof-base"]');
+  var basePath = (baseMeta && baseMeta.getAttribute('content')) || '';
+
   var form = document.getElementById('lb-controls');
   var qInput = document.getElementById('lb-q');
   var agentSelect = document.getElementById('lb-agent');
@@ -231,7 +235,7 @@
   function buildRow(row, rank) {
     var tr = el('tr', 'lb-row');
     tr.setAttribute('data-id', row.id);
-    tr.setAttribute('data-href', '/s/' + row.path + '/');
+    tr.setAttribute('data-href', basePath + '/s/' + row.path + '/');
 
     var tdRank = el('td', 'lb-rank mono', String(rank).padStart(2, '0'));
     tdRank.setAttribute('data-label', 'Rank');
@@ -239,7 +243,7 @@
     var tdSkill = el('td', 'lb-skill');
     tdSkill.setAttribute('data-label', 'Skill');
     var a = el('a', 'lb-name', row.name);
-    a.href = '/s/' + row.path + '/';
+    a.href = basePath + '/s/' + row.path + '/';
     tdSkill.appendChild(a);
     if (row.simulated) {
       tdSkill.appendChild(document.createTextNode(' '));

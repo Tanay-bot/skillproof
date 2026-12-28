@@ -1,12 +1,15 @@
 name: Deploy site to GitHub Pages
 
-# Manual until GitHub Pages is enabled for this repository with a custom
-# domain (Settings -> Pages -> Source: GitHub Actions, custom domain
-# skillproof.dev). The site uses root-absolute URLs (/assets/..., /s/...), so
-# it must run at a domain root, not under /skillproof/. After Pages is on and
-# the SKILLPROOF_SITE_URL repository variable is set, add
-# `push: { branches: [main] }` to the triggers below to deploy on every push.
+# Deploys on every push to main. The site is served from the GitHub Pages URL
+# (https://<owner>.github.io/<repo>/) unless a custom domain is set in
+# Settings -> Pages -> Custom domain. The build reads the deployed URL from
+# configure-pages, so internal links, badges and canonical URLs get the right
+# base path. To use a custom domain later, set it in Settings -> Pages (and
+# optionally the SKILLPROOF_SITE_URL repository variable); this file needs no
+# change.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -33,16 +36,17 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
       - name: Install dependencies
         run: npm ci
 
       - name: Build the site
         run: npm run site:build
         env:
-          SKILLPROOF_SITE_URL: ${{ vars.SKILLPROOF_SITE_URL || 'https://skillproof.dev' }}
-
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
+          SKILLPROOF_SITE_URL: ${{ vars.SKILLPROOF_SITE_URL || steps.pages.outputs.base_url || 'https://tanay-bot.github.io/skillproof' }}
 
       - name: Upload the site artifact
         uses: actions/upload-pages-artifact@v3

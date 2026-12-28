@@ -8,7 +8,7 @@
  * writes a self-contained static site. No network access, no database, no
  * client-side framework. Output is deterministic for the same inputs.
  */
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,6 +16,7 @@ import { REPO_URL, siteUrl } from '../src/core/config.js';
 import { dateOnly, escapeXml } from '../src/core/util.js';
 import { renderBadgeSvg } from '../src/report/badge.js';
 import { gradeColor } from '../src/score/index.js';
+import { basePathOf, prefixCssUrls, prefixHtmlUrls, rebaseResultUrls } from './lib/base.js';
 import { buildSiteData, type SiteData } from './lib/data.js';
 import { layout, type Chrome } from './lib/layout.js';
 import { renderDocsIndex, renderDocPage } from './lib/pages/docs.js';
@@ -187,8 +188,11 @@ export function buildSite(options: Partial<Options> = {}): BuildSummary {
   mkdirSync(outDir, { recursive: true });
 
   const baseUrl = siteUrl().replace(/\/+$/, '');
+  const basePath = basePathOf(baseUrl);
+  const emitHtml = (html: string) => prefixHtmlUrls(rebaseResultUrls(html, baseUrl), basePath);
   const chrome: Chrome = {
     baseUrl,
+    basePath,
     repoUrl: REPO_URL,
     docs: data.docs,
     hasDemoGif: demoGif !== null,
@@ -196,23 +200,28 @@ export function buildSite(options: Partial<Options> = {}): BuildSummary {
   };
 
   const assets = copyStatic(outDir, { demoGif, ogImage });
+  // Fonts in site.css are root-absolute too; give them the same base path.
+  const cssFile = join(outDir, 'assets', 'site.css');
+  if (basePath && existsSync(cssFile)) {
+    writeFileSync(cssFile, prefixCssUrls(readFileSync(cssFile, 'utf8'), basePath), 'utf8');
+  }
   let pages = 0;
 
   // Landing, leaderboard, method, 404.
-  write(join(outDir, 'index.html'), renderLanding(data, chrome));
+  write(join(outDir, 'index.html'), emitHtml(renderLanding(data, chrome)));
   pages++;
-  write(join(outDir, 'leaderboard', 'index.html'), renderLeaderboard(data, chrome));
+  write(join(outDir, 'leaderboard', 'index.html'), emitHtml(renderLeaderboard(data, chrome)));
   pages++;
-  write(join(outDir, 'method', 'index.html'), renderMethodPage(chrome));
+  write(join(outDir, 'method', 'index.html'), emitHtml(renderMethodPage(chrome)));
   pages++;
-  write(join(outDir, '404.html'), renderNotFound(chrome));
+  write(join(outDir, '404.html'), emitHtml(renderNotFound(chrome)));
   pages++;
 
   // Docs.
-  write(join(outDir, 'docs', 'index.html'), renderDocsIndex(data, chrome));
+  write(join(outDir, 'docs', 'index.html'), emitHtml(renderDocsIndex(data, chrome)));
   pages++;
   for (const doc of data.docs) {
-    write(join(outDir, 'docs', doc.slug, 'index.html'), renderDocPage(doc, data, chrome));
+    write(join(outDir, 'docs', doc.slug, 'index.html'), emitHtml(renderDocPage(doc, data, chrome)));
     pages++;
   }
 
@@ -221,8 +230,8 @@ export function buildSite(options: Partial<Options> = {}): BuildSummary {
     const p = resultPath(result);
     const [owner, slug] = p.split('/') as [string, string];
     const pageDir = join(outDir, 's', owner, slug);
-    write(join(pageDir, 'index.html'), renderResultPage(result, chrome));
-    write(join(pageDir, 'result.json'), JSON.stringify(result, null, 2) + '\n');
+    write(join(pageDir, 'index.html'), emitHtml(renderResultPage(result, chrome)));
+    write(join(pageDir, 'result.json'), rebaseResultUrls(JSON.stringify(result, null, 2) + '\n', baseUrl));
     write(
       join(outDir, 'badge', owner, `${slug}.svg`),
       renderBadgeSvg({
@@ -253,7 +262,7 @@ export function buildSite(options: Partial<Options> = {}): BuildSummary {
   };
   if (!opts.quiet) {
     console.log(
-      `[site] built ${summary.pages} pages (${summary.results} results, ${summary.docs} docs, ${summary.simulated} simulated), ${summary.assets} assets -> ${outDir}${demoGif ? '' : ' (no demo.gif yet)'}`,
+      `[site] built ${summary.pages} pages (${summary.results} results, ${summary.docs} docs, ${summary.simulated} simulated), ${summary.assets} assets -> ${outDir}${basePath ? ` (base ${basePath})` : ''}${demoGif ? '' : ' (no demo.gif yet)'}`,
     );
   }
   return summary;

@@ -123,10 +123,20 @@ h3 `1.35rem`, body `1.0625rem`, small `0.875rem`, mono data `0.8125rem`.
 
 ## 6. Pages
 
-All routes are static files under `site/dist/`. Use root-absolute internal
-links (`/leaderboard/`, `/s/<owner>/<slug>/`, `/docs/<slug>/`, `/method/`,
-`/badge/<owner>/<slug>.svg`, `/assets/...`). Base URL for external links/JSON:
-`siteUrl()` from `src/core/config.ts`.
+All routes are static files under `site/dist/`. Templates use root-absolute
+internal links (`/leaderboard/`, `/s/<owner>/<slug>/`, `/docs/<slug>/`,
+`/method/`, `/badge/<owner>/<slug>.svg`, `/assets/...`). Base URL for external
+links/JSON: `siteUrl()` from `src/core/config.ts`.
+
+Subpath hosting: when `SKILLPROOF_SITE_URL` has a path (for example the GitHub
+Pages project URL `https://<owner>.github.io/<repo>/`), the generator derives
+the base path and prefixes root-absolute URLs in every HTML page and in
+`assets/site.css` after rendering. The client script reads the prefix from
+`<meta name="skillproof-base">`. Stored badge and result-page links that point
+at the canonical origin (`https://skillproof.dev/badge/...`, `/s/...`) are
+rebased onto the built site in HTML and in the published `result.json` files.
+Canonical, Open Graph, sitemap and robots URLs use the full site URL. At a
+domain root (`https://skillproof.dev`) no prefix is added.
 
 ### `/` — Landing
 

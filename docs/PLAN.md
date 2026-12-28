@@ -168,7 +168,7 @@ Parallelism: up to 5 agents per batch, 8 waves overlap; critical path M0 → M1/
 
 ### Verification summary
 
-- `npm run verify` (typecheck + build + tests): passes, 200/200 tests, 0 failures.
+- `npm run verify` (typecheck + build + tests): passes, 206/206 tests, 0 failures.
 - `npx tsx scripts/task-qa.ts --real-sandbox`: 25/25 tasks, real sandbox isolation active.
 - `npm run seed -- --runs 10` (scripted): 30/30 results, all schema-valid, all marked simulated.
 - `npm run site:build`: 48 pages (30 result pages, 13 docs, landing, leaderboard, method, 404), 30 badges, 30 result JSON files, `data/index.json`.
