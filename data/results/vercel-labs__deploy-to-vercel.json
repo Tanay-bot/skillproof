@@ -1764,8 +1764,8 @@
   ],
   "badges": {
     "svgPath": "badge/vercel-labs/deploy-to-vercel.svg",
-    "svg": "https://skillproof.dev/badge/vercel-labs/deploy-to-vercel.svg",
+    "svg": "https://tanay-bot.github.io/skillproof/badge/vercel-labs/deploy-to-vercel.svg",
     "pagePath": "s/vercel-labs/deploy-to-vercel/",
-    "page": "https://skillproof.dev/s/vercel-labs/deploy-to-vercel"
+    "page": "https://tanay-bot.github.io/skillproof/s/vercel-labs/deploy-to-vercel"
   }
 }

@@ -129,14 +129,17 @@ internal links (`/leaderboard/`, `/s/<owner>/<slug>/`, `/docs/<slug>/`,
 links/JSON: `siteUrl()` from `src/core/config.ts`.
 
 Subpath hosting: when `SKILLPROOF_SITE_URL` has a path (for example the GitHub
-Pages project URL `https://<owner>.github.io/<repo>/`), the generator derives
+Pages URL `https://tanay-bot.github.io/skillproof/`), the generator derives
 the base path and prefixes root-absolute URLs in every HTML page and in
 `assets/site.css` after rendering. The client script reads the prefix from
 `<meta name="skillproof-base">`. Stored badge and result-page links that point
-at the canonical origin (`https://skillproof.dev/badge/...`, `/s/...`) are
-rebased onto the built site in HTML and in the published `result.json` files.
-Canonical, Open Graph, sitemap and robots URLs use the full site URL. At a
-domain root (`https://skillproof.dev`) no prefix is added.
+at the default site URL (`SITE_URL/badge/...`, `SITE_URL/s/...`) are rebased
+onto the built site in HTML and in the published `result.json` files, so a
+custom domain or another origin gets working links. Canonical, Open Graph,
+sitemap and robots URLs use the full site URL. At a domain root (for example
+`https://skillproof.dev`) no prefix is added. The default `SITE_URL` is the
+GitHub Pages URL `https://tanay-bot.github.io/skillproof`; the preview server
+serves a subpath build under its prefix.
 
 ### `/` — Landing
 

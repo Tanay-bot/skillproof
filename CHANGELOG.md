@@ -4,6 +4,26 @@ All notable changes to Skillproof are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 semantic versioning with the roadmap in [ROADMAP.md](ROADMAP.md).
 
+## [Unreleased]
+
+### Added
+
+- **Live site**: GitHub Pages deployment at
+  `https://tanay-bot.github.io/skillproof/`. The Pages workflow deploys on
+  every push to `main` and reads the deployed base URL from
+  `actions/configure-pages`.
+- **Subpath hosting**: when `SKILLPROOF_SITE_URL` includes a path, the site
+  generator prefixes root-absolute URLs in HTML and CSS, rebases stored badge
+  and result links, and the preview server serves the build under the same
+  prefix.
+
+### Changed
+
+- Default public site URL (`SITE_URL`) is now
+  `https://tanay-bot.github.io/skillproof`, so CLI scorecards, badges, seeded
+  results and docs link to the live site. Set `SKILLPROOF_SITE_URL` to use a
+  custom domain.
+
 ## [0.1.0] — 2026-12-22
 
 The first release: one command, one scorecard, one badge.

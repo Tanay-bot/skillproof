@@ -1,12 +1,12 @@
 name: Deploy site to GitHub Pages
 
-# Deploys on every push to main. The site is served from the GitHub Pages URL
-# (https://<owner>.github.io/<repo>/) unless a custom domain is set in
-# Settings -> Pages -> Custom domain. The build reads the deployed URL from
-# configure-pages, so internal links, badges and canonical URLs get the right
-# base path. To use a custom domain later, set it in Settings -> Pages (and
-# optionally the SKILLPROOF_SITE_URL repository variable); this file needs no
-# change.
+# Deploys on every push to main (repository owner only). The site is served
+# from the GitHub Pages URL (https://<owner>.github.io/<repo>/) unless a custom
+# domain is set in Settings -> Pages -> Custom domain. The build reads the
+# deployed URL from configure-pages, so internal links, badges and canonical
+# URLs get the right base path. To use a custom domain later, set it in
+# Settings -> Pages (and optionally the SKILLPROOF_SITE_URL repository
+# variable); this file needs no change.
 on:
   push:
     branches: [main]
@@ -24,6 +24,7 @@ concurrency:
 jobs:
   build:
     name: Build static site
+    if: github.repository == 'Tanay-bot/skillproof'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -46,7 +47,7 @@ jobs:
       - name: Build the site
         run: npm run site:build
         env:
-          SKILLPROOF_SITE_URL: ${{ vars.SKILLPROOF_SITE_URL || steps.pages.outputs.base_url || 'https://tanay-bot.github.io/skillproof' }}
+          SKILLPROOF_SITE_URL: ${{ vars.SKILLPROOF_SITE_URL || steps.pages.outputs.base_url || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
 
       - name: Upload the site artifact
         uses: actions/upload-pages-artifact@v3
@@ -56,6 +57,7 @@ jobs:
   deploy:
     name: Deploy
     needs: build
+    if: github.repository == 'Tanay-bot/skillproof'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

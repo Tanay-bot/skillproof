@@ -34,7 +34,8 @@ export type Grade = 'A+' | 'A' | 'A-' | 'B+' | 'B' | 'B-' | 'C+' | 'C' | 'C-' | 
 export const SCHEMA_VERSION = '1.0' as const;
 export const SCORE_MODEL_VERSION = '1.0' as const;
 export const TASK_SET_VERSION = '0.1.0' as const;
-export const SITE_URL = 'https://skillproof.dev';
+/** Default public site URL for badges, result pages and JSON. Override with SKILLPROOF_SITE_URL. */
+export const SITE_URL = 'https://tanay-bot.github.io/skillproof';
 
 /* ------------------------------------------------------------------ */
 /* Skills and fetching                                                 */

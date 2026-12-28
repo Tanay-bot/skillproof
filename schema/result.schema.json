@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://skillproof.dev/schema/result-1.0.schema.json",
+  "$id": "https://tanay-bot.github.io/skillproof/schema/result.schema.json",
   "title": "Skillproof result",
   "description": "The published result of one Skillproof check. Schema 1.0. Raw runs are included so anyone can recompute the score.",
   "type": "object",

@@ -9,6 +9,7 @@ import { realpathSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { Command, CommanderError } from 'commander';
 import { SkillproofError } from '../core/errors.js';
+import { SITE_URL } from '../core/types.js';
 import { executeAdapters, type AdaptersRawOptions } from './commands/adapters.js';
 import { executeCheck, type CheckRawOptions } from './commands/check.js';
 import { executeScan, type ScanRawOptions } from './commands/scan.js';
@@ -62,7 +63,7 @@ Examples:
   $ skillproof check ./my-skill --adapter scripted --runs 3 --out result.json
   $ skillproof check ./my-skill --adapter codex --category testing --runs 10
 
-Docs: https://skillproof.dev/docs/quickstart/
+Docs: ${SITE_URL}/docs/quickstart/
 `,
     );
 

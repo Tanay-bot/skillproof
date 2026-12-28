@@ -44,8 +44,10 @@ recompute the result.
   ──────────────────────────────────────────────────────────────────────
   Score     90 / 100   Grade A
   Verified  2026-12-22
-  Badge     https://skillproof.dev/badge/vercel-labs/web-design-guidelines.svg
-  Compare   https://skillproof.dev/s/vercel-labs/web-design-guidelines
+  Badge
+    https://tanay-bot.github.io/skillproof/badge/vercel-labs/web-design-guidelines.svg
+  Compare
+    https://tanay-bot.github.io/skillproof/s/vercel-labs/web-design-guidelines
   ──────────────────────────────────────────────────────────────────────
   Breakdown Impact 60/60 · Cost 15.1/25 · Risk 15/15
 
@@ -268,7 +270,7 @@ need only bash, Node and git.
 
 ```sh
 npm install
-npm run verify        # typecheck + build + tests (206 tests)
+npm run verify        # typecheck + build + tests (207 tests)
 npm run site:build    # static site -> site/dist (48 pages with the seed data)
 npm run site:dev      # preview on http://127.0.0.1:4173
 npm run seed          # re-run the 30 public skills through the pipeline

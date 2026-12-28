@@ -11,7 +11,7 @@ Every check produces one JSON document: the **result**. The published format
 is defined by a JSON Schema (draft 2020-12):
 
 - Repository file: [`schema/result.schema.json`](../schema/result.schema.json)
-- Schema id: `https://skillproof.dev/schema/result-1.0.schema.json`
+- Schema id: `https://tanay-bot.github.io/skillproof/schema/result.schema.json`
 
 The schema is strict: every field listed below is required and no extra
 properties are allowed. That keeps result files easy to validate and safe for
@@ -104,16 +104,18 @@ here; the file in the repository is a complete, valid document.
   },
   "badges": {
     "svgPath": "badge/anthropics/pdf.svg",
-    "svg": "https://skillproof.dev/badge/anthropics/pdf.svg",
+    "svg": "https://tanay-bot.github.io/skillproof/badge/anthropics/pdf.svg",
     "pagePath": "s/anthropics/pdf/",
-    "page": "https://skillproof.dev/s/anthropics/pdf"
+    "page": "https://tanay-bot.github.io/skillproof/s/anthropics/pdf"
   }
 }
 ```
 
 ## Static URLs for a published result
 
-For a result with id `<owner>/<slug>` (for example `anthropics/pdf`):
+For a result with id `<owner>/<slug>` (for example `anthropics/pdf`), on the
+default site (`https://tanay-bot.github.io/skillproof`; set
+`SKILLPROOF_SITE_URL` for another origin):
 
 | URL | Content |
 |---|---|
@@ -122,7 +124,7 @@ For a result with id `<owner>/<slug>` (for example `anthropics/pdf`):
 | `/badge/<owner>/<slug>.svg` | The SVG badge (grade and date, plus a `demo` segment when simulated). |
 | `/badge/<owner>/<slug>.json` | A shields.io endpoint document. |
 | `/data/index.json` | Light index of all results for tools and marketplaces. |
-| `/schema/result-1.0.schema.json` | The JSON Schema when the site is deployed. |
+| `/schema/result.schema.json` | The JSON Schema when the site is deployed. |
 
 The shields.io endpoint document looks like this:
 
@@ -142,7 +144,7 @@ Each entry of `/data/index.json` has: `id`, `name`, `owner`, `repo`,
 Example badge line for a README:
 
 ```markdown
-[![Skillproof badge: A-](https://skillproof.dev/badge/anthropics/pdf.svg)](https://skillproof.dev/s/anthropics/pdf)
+[![Skillproof badge: A-](https://tanay-bot.github.io/skillproof/badge/anthropics/pdf.svg)](https://tanay-bot.github.io/skillproof/s/anthropics/pdf)
 ```
 
 ## Validate a result

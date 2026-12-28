@@ -268,15 +268,15 @@ test('check --adapter scripted --json --badge --out produces a valid ResultDocum
     assert.equal(tasks[0].category, 'coding');
 
     const badges = result.badges as Record<string, string>;
-    assert.equal(badges.svg, 'https://skillproof.dev/badge/local/demo-skill.svg');
-    assert.equal(badges.page, 'https://skillproof.dev/s/local/demo-skill');
+    assert.equal(badges.svg, 'https://tanay-bot.github.io/skillproof/badge/local/demo-skill.svg');
+    assert.equal(badges.page, 'https://tanay-bot.github.io/skillproof/s/local/demo-skill');
     assert.equal(badges.svgPath, 'badge/local/demo-skill.svg');
 
     // stdout stays pure JSON: badge lines and the file note go to stderr.
     assert.ok(!res.stdout.includes('Badge     '));
     assert.match(res.stderr, /Wrote .*result\.json/);
-    assert.match(res.stderr, /Badge\s+https:\/\/skillproof\.dev\/badge\/local\/demo-skill\.svg/);
-    assert.match(res.stderr, /Page\s+https:\/\/skillproof\.dev\/s\/local\/demo-skill/);
+    assert.match(res.stderr, /Badge\s+https:\/\/tanay-bot\.github\.io\/skillproof\/badge\/local\/demo-skill\.svg/);
+    assert.match(res.stderr, /Page\s+https:\/\/tanay-bot\.github\.io\/skillproof\/s\/local\/demo-skill/);
     // A local id is not published: the CLI prints a note, not a dead markdown snippet.
     assert.match(res.stderr, /Note\s+Local skill: this badge and page are not live yet\./);
     assert.match(res.stderr, /Add the result JSON to data\/results\/ and rebuild the site/);

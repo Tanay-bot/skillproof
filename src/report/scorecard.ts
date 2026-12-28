@@ -137,7 +137,8 @@ export function formatScorecard(result: ResultDocument, options: ScorecardOption
   /** URLs stay whole so they can be copied. Long ones move to their own line. */
   const urlRow = (label: string, url: string): void => {
     const prefix = INDENT + dim(label.padEnd(LABEL_WIDTH));
-    if (prefix.length + url.length <= WIDTH) {
+    // Measure the plain width so ANSI codes never change the layout.
+    if (INDENT.length + LABEL_WIDTH + url.length <= WIDTH) {
       out.push(prefix + c.underline(url));
     } else {
       out.push(INDENT + dim(label));

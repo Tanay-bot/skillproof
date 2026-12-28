@@ -4,10 +4,13 @@
  *
  *   npx tsx site/serve.ts [--port 4173] [--dir site/dist]
  *
+ * When the build was made for a subpath (its index.html has a
+ * <meta name="skillproof-base"> value, for example "/skillproof"), the server
+ * serves the site under that prefix and redirects "/" to it, like GitHub Pages.
  * Binds to 127.0.0.1 only. Serves files with index.html resolution and a
  * custom 404 page. No directory listings, no caching.
  */
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -76,16 +79,30 @@ function sendText(res: ServerResponse, status: number, text: string): void {
   res.end(text);
 }
 
-function handle(root: string, req: IncomingMessage, res: ServerResponse): void {
+/** Reads the base path baked into a site build ("" for a domain-root build). */
+function readBasePath(root: string): string {
+  try {
+    const html = readFileSync(join(root, 'index.html'), 'utf8');
+    const match = /<meta name="skillproof-base" content="([^"]*)">/.exec(html);
+    const base = match ? match[1].replace(/\/+$/, '') : '';
+    return base.startsWith('/') ? base : '';
+  } catch {
+    return '';
+  }
+}
+
+function handle(root: string, req: IncomingMessage, res: ServerResponse, base: string): void {
   const method = req.method ?? 'GET';
   if (method !== 'GET' && method !== 'HEAD') {
     sendText(res, 405, 'Method not allowed');
     return;
   }
   let pathname: string;
+  let search = '';
   try {
     const url = new URL(req.url ?? '/', 'http://127.0.0.1');
     pathname = decodeURIComponent(url.pathname);
+    search = url.search;
   } catch {
     sendText(res, 400, 'Bad request');
     return;
@@ -99,6 +116,23 @@ function handle(root: string, req: IncomingMessage, res: ServerResponse): void {
     if (existsSync(page)) sendFile(res, page, 404, method);
     else sendText(res, 404, 'Not found');
   };
+
+  // A subpath build serves its pages under the base path only.
+  if (base) {
+    if (pathname === '/' || pathname === base) {
+      res.writeHead(302, { Location: `${base}/${search}` });
+      res.end();
+      return;
+    }
+    if (pathname === `${base}/`) {
+      pathname = '/';
+    } else if (pathname.startsWith(`${base}/`)) {
+      pathname = pathname.slice(base.length);
+    } else {
+      notFound();
+      return;
+    }
+  }
 
   // Resolve inside root only.
   const target = resolve(root, `.${pathname}`);
@@ -134,15 +168,16 @@ if (isMain) {
       console.error(`[serve] No index.html in ${root}. Run "npm run site:build" first (or pass --dir).`);
       process.exit(1);
     }
-    const server = createServer((req, res) => handle(root, req, res));
+    const base = readBasePath(root);
+    const server = createServer((req, res) => handle(root, req, res, base));
     server.on('error', (error: NodeJS.ErrnoException) => {
       if (error.code === 'EADDRINUSE') console.error(`[serve] Port ${port} is in use. Try --port ${port + 1}.`);
       else console.error(`[serve] ${error.message}`);
       process.exit(1);
     });
     server.listen(port, '127.0.0.1', () => {
-      console.log(`Skillproof preview: http://127.0.0.1:${port}/`);
-      console.log(`Serving ${root}`);
+      console.log(`Skillproof preview: http://127.0.0.1:${port}${base}/`);
+      console.log(`Serving ${root}${base ? ` under base path ${base}/` : ''}`);
     });
   } catch (error) {
     console.error(`[serve] ${(error as Error).message}`);

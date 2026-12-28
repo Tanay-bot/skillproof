@@ -1,7 +1,7 @@
 /**
  * Landing page: / — see docs/DESIGN.md section 6.
  */
-import type { ResultDocument } from '../../../src/core/types.js';
+import { SITE_URL, type ResultDocument } from '../../../src/core/types.js';
 import { dateOnly, escapeHtml } from '../../../src/core/util.js';
 import { renderBadgeSvg } from '../../../src/report/badge.js';
 import { badgeMarkdown } from '../../../src/report/paths.js';
@@ -21,8 +21,8 @@ const SPEC_EXAMPLE_SCORECARD = [
   '  ──────────────────────────────────────────────────────────────────────',
   '  Score     82 / 100   Grade A-',
   '  Verified  2026-12-21',
-  '  Badge     https://skillproof.dev/badge/owner/skill.svg',
-  '  Compare   https://skillproof.dev/s/owner/skill',
+  `  Badge     ${SITE_URL}/badge/owner/skill.svg`,
+  `  Compare   ${SITE_URL}/s/owner/skill`,
 ].join('\n');
 
 function heroVisual(data: SiteData, chrome: Chrome, specimen: ResultDocument | null): string {
@@ -211,7 +211,7 @@ function badgeSection(data: SiteData, chrome: Chrome): string {
   const inlineBadge = (suffix: string) => renderBadgeSvg(badgeInput).replace(/sp-badge-clip/g, `sp-badge-clip-${suffix}`);
   const snippet = sample
     ? badgeMarkdown(sample)
-    : '[![Skillproof badge: A-](https://skillproof.dev/badge/owner/skill.svg)](https://skillproof.dev/s/owner/skill)';
+    : `[![Skillproof badge: A-](${SITE_URL}/badge/owner/skill.svg)](${SITE_URL}/s/owner/skill)`;
   const live = sample ? `Live example: <a href="/s/${resultPath(sample)}/">${escapeHtml(sample.id)}</a>` : 'Example badge';
   return [
     `<section class="band band-alt" id="badge" aria-labelledby="badge-title">`,

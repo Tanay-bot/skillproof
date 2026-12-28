@@ -580,7 +580,7 @@ function buildFrames(result: ResultDocument): Frame[] {
     y += ROW_H + 10;
     drawRuns(cv, X0, y, textRuns('Measure, do not judge.', 4, { bold: true }));
     y += ROW_H + 8;
-    drawRuns(cv, X0, y, textRuns('skillproof.dev', 3));
+    drawRuns(cv, X0, y, textRuns('tanay-bot.github.io/skillproof', 3));
     add(cv, 310);
   }
 

@@ -87,8 +87,9 @@ badge wiring. Do not use it as proof of your skill.
   ──────────────────────────────────────────────────────────────────────
   Score     87 / 100   Grade A-
   Verified  2026-12-21
-  Badge     https://skillproof.dev/badge/anthropics/pdf.svg
-  Compare   https://skillproof.dev/s/anthropics/pdf
+  Badge
+    https://tanay-bot.github.io/skillproof/badge/anthropics/pdf.svg
+  Compare   https://tanay-bot.github.io/skillproof/s/anthropics/pdf
   ──────────────────────────────────────────────────────────────────────
   Breakdown Impact 60/60 · Cost 12.4/25 · Risk 15/15
 ```
@@ -102,7 +103,9 @@ badge wiring. Do not use it as proof of your skill.
   caps. See [Scoring](./scoring.md).
 
 A walkthrough of the full page, with raw runs, is on any result page:
-`https://skillproof.dev/s/<owner>/<skill>`.
+`https://tanay-bot.github.io/skillproof/s/<owner>/<skill>`. That is the default
+public site URL. Set `SKILLPROOF_SITE_URL` to another origin (for example a
+custom domain) before a check or a site build to use different links.
 
 ## Useful flags
 
@@ -132,7 +135,7 @@ npx skillproof check owner/skill --json --out result.json --badge
 Add one line of Markdown:
 
 ```markdown
-[![Skillproof badge: A-](https://skillproof.dev/badge/owner/skill.svg)](https://skillproof.dev/s/owner/skill)
+[![Skillproof badge: A-](https://tanay-bot.github.io/skillproof/badge/owner/skill.svg)](https://tanay-bot.github.io/skillproof/s/owner/skill)
 ```
 
 The badge shows the grade and the date of the check. The link opens the full

@@ -6,6 +6,7 @@
  * SKILLPROOF_SITE_URL has a path, the generator prefixes those URLs with the
  * path after rendering, and rebases stored result links onto the same origin.
  */
+import { SITE_URL } from '../../src/core/types.js';
 
 /** Returns the path prefix of a site URL without a trailing slash ("" for a root site). */
 export function basePathOf(siteUrl: string): string {
@@ -43,20 +44,14 @@ export function prefixCssUrls(css: string, basePath: string): string {
   });
 }
 
-/** The canonical origin baked into stored result files. */
-export const CANONICAL_ORIGIN = 'https://skillproof.dev';
-
 /**
- * Rewrites stored badge and result-page links (CANONICAL_ORIGIN/badge/...,
- * CANONICAL_ORIGIN/s/...) to the site that is being built. Other URLs and
- * text, such as the schema id, are not changed.
+ * Rewrites stored badge and result-page links (SITE_URL/badge/...,
+ * SITE_URL/s/...) to the site that is being built. Other URLs and text, such
+ * as the schema id, are not changed.
  */
 export function rebaseResultUrls(text: string, baseUrl: string): string {
   const base = baseUrl.replace(/\/+$/, '');
-  if (base === CANONICAL_ORIGIN) return text;
-  return text
-    .split(`${CANONICAL_ORIGIN}/badge/`)
-    .join(`${base}/badge/`)
-    .split(`${CANONICAL_ORIGIN}/s/`)
-    .join(`${base}/s/`);
+  const from = SITE_URL.replace(/\/+$/, '');
+  if (base === from) return text;
+  return text.split(`${from}/badge/`).join(`${base}/badge/`).split(`${from}/s/`).join(`${base}/s/`);
 }

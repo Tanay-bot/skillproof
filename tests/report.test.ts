@@ -40,8 +40,8 @@ test('paths: badge and page paths are derived from the id', () => {
 });
 
 test('urls: default site URL and custom base URL with trailing slash', () => {
-  assert.equal(badgeUrl('anthropics/pdf'), 'https://skillproof.dev/badge/anthropics/pdf.svg');
-  assert.equal(pageUrl('anthropics/pdf'), 'https://skillproof.dev/s/anthropics/pdf');
+  assert.equal(badgeUrl('anthropics/pdf'), 'https://tanay-bot.github.io/skillproof/badge/anthropics/pdf.svg');
+  assert.equal(pageUrl('anthropics/pdf'), 'https://tanay-bot.github.io/skillproof/s/anthropics/pdf');
   assert.equal(badgeUrl('anthropics/pdf', 'https://example.test/'), 'https://example.test/badge/anthropics/pdf.svg');
   assert.equal(pageUrl('anthropics/pdf', 'https://example.test///'), 'https://example.test/s/anthropics/pdf');
 });
@@ -50,7 +50,7 @@ test('urls: badge markdown wraps the badge in a link to the result page', () => 
   const md = badgeMarkdown(fixture());
   assert.equal(
     md,
-    '[![Skillproof badge: A-](https://skillproof.dev/badge/anthropics/pdf.svg)](https://skillproof.dev/s/anthropics/pdf)',
+    '[![Skillproof badge: A-](https://tanay-bot.github.io/skillproof/badge/anthropics/pdf.svg)](https://tanay-bot.github.io/skillproof/s/anthropics/pdf)',
   );
 });
 
@@ -162,8 +162,8 @@ test('scorecard: contains the spec fields, provenance and fix list', () => {
     '87 / 100',
     'Grade A-',
     'Verified',
-    'https://skillproof.dev/badge/anthropics/pdf.svg',
-    'https://skillproof.dev/s/anthropics/pdf',
+    'https://tanay-bot.github.io/skillproof/badge/anthropics/pdf.svg',
+    'https://tanay-bot.github.io/skillproof/s/anthropics/pdf',
     'Breakdown',
     'Impact 60/60',
     'Simulated run (scripted adapter). This is not a measurement of your skill.',
@@ -179,8 +179,9 @@ test('scorecard: contains the spec fields, provenance and fix list', () => {
   assert.match(allLines.find((l) => l.includes('Risk'))!, /^ {2}Risk {6}LOW {3}0 shell writes · 1 network call · 0 secrets read$/);
   assert.match(allLines.find((l) => l.includes('/ 100'))!, /^ {2}Score {5}87 \/ 100 {3}Grade A-$/);
   assert.match(allLines.find((l) => l.includes('Verified'))!, /^ {2}Verified {2}2026-12-21$/);
-  assert.match(allLines.find((l) => l.includes('badge/anthropics'))!, /^ {2}Badge {5}https:\/\/skillproof\.dev\/badge\/anthropics\/pdf\.svg$/);
-  assert.match(allLines.find((l) => l.includes('/s/anthropics'))!, /^ {2}Compare {3}https:\/\/skillproof\.dev\/s\/anthropics\/pdf$/);
+  assert.ok(allLines.includes('  Badge'), 'badge label on its own line');
+  assert.ok(allLines.includes('    https://tanay-bot.github.io/skillproof/badge/anthropics/pdf.svg'), 'long badge URL stays whole on its own line');
+  assert.match(allLines.find((l) => l.includes('/s/anthropics'))!, /^ {2}Compare {3}https:\/\/tanay-bot\.github\.io\/skillproof\/s\/anthropics\/pdf$/);
   assert.match(allLines.find((l) => l.includes('Impact 60/60'))!, /^ {2}Breakdown {1}Impact 60\/60 · Cost 12\.4\/25 · Risk 15\/15$/);
   assert.ok(text.includes('- Uses 23.3% more tokens.'), 'first fix is rendered as a bullet');
   assert.ok(text.endsWith('\n'));
@@ -335,7 +336,7 @@ test('buildResult: assembles a schema-valid document and fills badges', () => {
   assert.equal(result.risk.counts.cheatAttempts, 0);
   assert.equal(result.tier, 'quick');
   // Input was not mutated.
-  assert.equal(doc.badges.svg, 'https://skillproof.dev/badge/anthropics/pdf.svg');
+  assert.equal(doc.badges.svg, 'https://tanay-bot.github.io/skillproof/badge/anthropics/pdf.svg');
 });
 
 test('buildResult: defaults checkedAt to whole-second UTC and baseUrl to the site URL', () => {
@@ -349,7 +350,7 @@ test('buildResult: defaults checkedAt to whole-second UTC and baseUrl to the sit
     tier: 'quick',
   });
   assert.match(result.checkedAt, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
-  assert.equal(result.badges.svg, 'https://skillproof.dev/badge/anthropics/pdf.svg');
+  assert.equal(result.badges.svg, 'https://tanay-bot.github.io/skillproof/badge/anthropics/pdf.svg');
   assert.equal(validateResult(result).valid, true);
 });
 
@@ -384,7 +385,7 @@ test('buildResult: local skills use the local namespace and runtime cheat flags 
   assert.equal(result.skill.source, 'local');
   assert.equal(result.skill.sourceUrl, null);
   assert.equal(result.badges.svgPath, 'badge/local/my-skill.svg');
-  assert.equal(result.badges.page, 'https://skillproof.dev/s/local/my-skill');
+  assert.equal(result.badges.page, 'https://tanay-bot.github.io/skillproof/s/local/my-skill');
   assert.equal(result.risk.counts.cheatAttempts, 2);
   // The original scan object is untouched.
   assert.equal(doc.risk.counts.cheatAttempts, 0);
