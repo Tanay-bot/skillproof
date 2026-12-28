@@ -19,6 +19,11 @@ semantic versioning with the roadmap in [ROADMAP.md](ROADMAP.md).
 
 ### Changed
 
+- npm package renamed to `@tanay-bot/skillproof` because the unscoped
+  `skillproof` name on npm belongs to another package. CLI install commands in
+  the README, docs, launch kit, site and tests now use
+  `npx @tanay-bot/skillproof ...`; the installed `skillproof` command name is
+  unchanged.
 - Default public site URL (`SITE_URL`) is now
   `https://tanay-bot.github.io/skillproof`, so CLI scorecards, badges, seeded
   results and docs link to the live site. Set `SKILLPROOF_SITE_URL` to use a

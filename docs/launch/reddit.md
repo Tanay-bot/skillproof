@@ -40,8 +40,8 @@ How it works:
 
 Run it on your skill:
 
-  npx skillproof check ./my-skill
-  npx skillproof scan ./my-skill     # offline, no API key
+  npx @tanay-bot/skillproof check ./my-skill
+  npx @tanay-bot/skillproof scan ./my-skill     # offline, no API key
 
 The badge is one line of markdown and links to the full scorecard with raw
 runs.
@@ -97,8 +97,8 @@ Current adapters are Claude Code, Codex, Cursor and OpenCode. If you want a
 local-model adapter (Ollama or llama.cpp), the AgentAdapter interface is small
 and documented - that is a good first contribution.
 
-  npx skillproof scan ./my-skill
-  npx skillproof check ./my-skill --runs 10
+  npx @tanay-bot/skillproof scan ./my-skill
+  npx @tanay-bot/skillproof check ./my-skill --runs 10
 
 Repo: [link]. Feedback on the risk rules and the sandbox is welcome.
 ```
@@ -130,8 +130,8 @@ What it does for a Cursor skill:
   Cost, Risk, a score out of 100 and a letter grade.
 - A badge you can put in your README that links to the full result page.
 
-  npx skillproof check owner/skill --adapter cursor --runs 10
-  npx skillproof scan owner/skill
+  npx @tanay-bot/skillproof check owner/skill --adapter cursor --runs 10
+  npx @tanay-bot/skillproof scan owner/skill
 
 Two honest limits:
 - The Cursor CLI does not report token usage, so the cost panel shows steps

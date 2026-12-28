@@ -66,7 +66,7 @@ strong enough to stand alone.
 - [ ] Every number has a source: a real run, a linked result page, or an
       external study named as external.
 - [ ] No simulated number is presented as a measurement.
-- [ ] The command is exact: `npx skillproof check owner/skill` (or the
+- [ ] The command is exact: `npx @tanay-bot/skillproof check owner/skill` (or the
       from-source path while v0.1.0 is not on npm).
 - [ ] The post says what is uncertain (CI width, N, one model, one day).
 - [ ] There is one clear next step: check your skill, or read the raw runs.

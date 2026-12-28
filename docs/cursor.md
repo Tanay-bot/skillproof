@@ -23,15 +23,15 @@ There is no official npm package for the Cursor CLI. Use the official
 installer above. Then check what Skillproof found:
 
 ```bash
-npx skillproof adapters
+npx @tanay-bot/skillproof adapters
 ```
 
 ## Run a check
 
 ```bash
 export CURSOR_API_KEY="your-key"
-npx skillproof check owner/skill --adapter cursor
-npx skillproof check owner/skill --adapter cursor --model <model> --runs 10
+npx @tanay-bot/skillproof check owner/skill --adapter cursor
+npx @tanay-bot/skillproof check owner/skill --adapter cursor --model <model> --runs 10
 ```
 
 Skillproof looks for `agent` first and then `cursor-agent` on your `PATH`.

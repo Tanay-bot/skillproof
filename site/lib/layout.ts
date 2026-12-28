@@ -198,7 +198,7 @@ export function ctaBand(chrome: Chrome): string {
     `      <a class="btn btn-paper" href="${href}">Read the quickstart <span aria-hidden="true">→</span></a>`,
     `    </div>`,
     `    <div class="cta-term">`,
-    terminal('npx skillproof check owner/skill', { comment: 'Full A/B check -> scorecard, JSON and badge URL' }),
+    terminal('npx @tanay-bot/skillproof check owner/skill', { comment: 'Full A/B check -> scorecard, JSON and badge URL' }),
     `    </div>`,
     `  </div>`,
     `</section>`,

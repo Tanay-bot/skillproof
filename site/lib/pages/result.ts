@@ -91,7 +91,7 @@ function verdictPanel(result: ResultDocument, chrome: Chrome): string {
     `      </div>`,
     `    </div>`,
     sim
-      ? `    <div class="notice notice-preview" role="note"><span class="notice-mark" aria-hidden="true">!</span><p><strong>Preview data.</strong> These numbers come from the offline simulator (${escapeHtml(e.adapterLabel)}), not from a real model run. They show how the pipeline, scorecard and badge work. Replace them with a real check: <code>npx skillproof check ${escapeHtml(githubLocator(result))} --adapter claude-code</code></p></div>`
+      ? `    <div class="notice notice-preview" role="note"><span class="notice-mark" aria-hidden="true">!</span><p><strong>Preview data.</strong> These numbers come from the offline simulator (${escapeHtml(e.adapterLabel)}), not from a real model run. They show how the pipeline, scorecard and badge work. Replace them with a real check: <code>npx @tanay-bot/skillproof check ${escapeHtml(githubLocator(result))} --adapter claude-code</code></p></div>`
       : '',
     `  </div>`,
     `</section>`,

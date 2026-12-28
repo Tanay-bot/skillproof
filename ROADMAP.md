@@ -10,7 +10,7 @@ Status as of December 2026. Version numbers follow the project spec.
 
 v0.1 ships when:
 
-- [x] `npx skillproof check owner/skill` works on a real public skill and
+- [x] `npx @tanay-bot/skillproof check owner/skill` works on a real public skill and
       prints the scorecard.
 - [x] `scan` works offline with no API key.
 - [x] The bundled task set has at least 5 tasks across coding, testing and

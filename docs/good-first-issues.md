@@ -1,15 +1,16 @@
 ---
 title: "Good first issues"
-description: "Small, well-scoped contributions for new contributors. Copy these into GitHub issues with the labels shown."
+description: "Small, well-scoped contributions for new contributors. Open on GitHub with the labels shown."
 section: "Start here"
 order: 3
 ---
 
 # Good first issues
 
-These are small, well-scoped tasks for a first contribution. Each item below
-can become a GitHub issue with the labels shown. Keep 10 or more open at all
-times.
+These are small, well-scoped tasks for a first contribution. All 15 are open
+on GitHub with the labels shown
+(<https://github.com/Tanay-bot/skillproof/issues?q=label%3A%22good+first+issue%22>).
+Keep 10 or more open at all times.
 
 Labels used: `good first issue`, plus one area label such as `area: scan`,
 `area: tasks`, `area: adapters`, `area: runner`, `area: score`, `area: site`,

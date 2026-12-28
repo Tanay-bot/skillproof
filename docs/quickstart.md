@@ -20,9 +20,10 @@ One command, one scorecard, one badge.
   measurement of your skill.
 
 > [!NOTE]
-> **Pre-release note.** v0.1.0 is not yet on npm. Until the first release, run
-> the CLI from source. The commands below work the same way; replace
-> `npx skillproof` with `node dist/cli/index.js`.
+> **Pre-release note.** v0.1.0 is not yet on npm. The package name is
+> `@tanay-bot/skillproof` (the unscoped `skillproof` name is taken). Until the
+> first release, run the CLI from source. The commands below work the same
+> way; replace `npx @tanay-bot/skillproof` with `node dist/cli/index.js`.
 
 ```bash
 git clone https://github.com/Tanay-bot/skillproof.git
@@ -37,7 +38,7 @@ node dist/cli/index.js --help
 ### 1. Scan your skill offline (free, no key)
 
 ```bash
-npx skillproof scan ./my-skill
+npx @tanay-bot/skillproof scan ./my-skill
 ```
 
 The scan reads every file and never runs it. It reports shell access, network
@@ -47,7 +48,7 @@ code. It works offline in under a second for a typical skill.
 ### 2. Run the full A/B check on the folder
 
 ```bash
-npx skillproof check ./my-skill
+npx @tanay-bot/skillproof check ./my-skill
 ```
 
 Skillproof fetches or reads the skill, scans it, picks five tasks that match
@@ -57,9 +58,9 @@ scorecard.
 ### 3. Or check a skill straight from GitHub
 
 ```bash
-npx skillproof check owner/skill
-npx skillproof check anthropics/skills/skills/pdf
-npx skillproof check owner/repo/skills/my-skill@v1.2.0
+npx @tanay-bot/skillproof check owner/skill
+npx @tanay-bot/skillproof check anthropics/skills/skills/pdf
+npx @tanay-bot/skillproof check owner/repo/skills/my-skill@v1.2.0
 ```
 
 `owner/repo` uses the repository root. `owner/repo/sub/path` picks one skill
@@ -69,7 +70,7 @@ also work.
 ### 4. Try the offline demo
 
 ```bash
-npx skillproof check ./my-skill --adapter scripted --runs 10
+npx @tanay-bot/skillproof check ./my-skill --adapter scripted --runs 10
 ```
 
 This runs the whole pipeline with the offline simulator. Every output line
@@ -127,7 +128,7 @@ custom domain) before a check or a site build to use different links.
 ### Write a result file and get the badge
 
 ```bash
-npx skillproof check owner/skill --json --out result.json --badge
+npx @tanay-bot/skillproof check owner/skill --json --out result.json --badge
 ```
 
 ### Put the badge in your README
@@ -141,7 +142,7 @@ Add one line of Markdown:
 The badge shows the grade and the date of the check. The link opens the full
 scorecard with the raw runs. Replace `owner/skill` with your skill id.
 
-`npx skillproof check ... --badge` prints this snippet for you.
+`npx @tanay-bot/skillproof check ... --badge` prints this snippet for you.
 
 For a local folder (`./my-skill`), the page and badge are not public yet. The
 CLI prints a note in place of the snippet. Add the result JSON to
@@ -159,7 +160,7 @@ GitHub skill (`owner/repo`) to get a public page.
 
 | Symptom | What to do |
 |---|---|
-| `Claude Code adapter is not ready` | Install the CLI (`npm install -g @anthropic-ai/claude-code`) and set `ANTHROPIC_API_KEY`. Run `npx skillproof adapters` to see what is missing. |
+| `Claude Code adapter is not ready` | Install the CLI (`npm install -g @anthropic-ai/claude-code`) and set `ANTHROPIC_API_KEY`. Run `npx @tanay-bot/skillproof adapters` to see what is missing. |
 | Docker is not running | With `--sandbox auto`, Skillproof falls back to the local sandbox and says so. To use Docker, start the daemon. To force local, pass `--sandbox local`. |
 | `Several skills were found` | Pass the folder: `owner/repo/<subpath>`, or use `--path <subpath>`. The error lists the candidates. |
 | GitHub rate limit | Set `GITHUB_TOKEN` for a higher limit. Check `--ref` values when the ref is not the default branch. |

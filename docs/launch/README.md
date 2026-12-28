@@ -34,10 +34,12 @@ here is written for copy-paste. Nothing here asks for upvotes or stars.
   sandbox (with `sandbox-exec` on macOS). The Docker provider exists; test it
   once on a machine with a running Docker daemon and say so in the launch
   post.
-- **v0.1.0 is not on npm yet.** Until the first release, `npx skillproof`
-  resolves nothing. Docs use `node dist/cli/index.js` for the from-source
-  path. Publish the package before launch day, or say plainly in the post
-  that the CLI runs from source today.
+- **v0.1.0 is not on npm yet.** Until the first release,
+  `npx @tanay-bot/skillproof` resolves nothing. The unscoped name
+  `skillproof` on npm belongs to another package, so the package is scoped to
+  `@tanay-bot/skillproof`. Docs use `node dist/cli/index.js` for the
+  from-source path. Publish the package before launch day, or say plainly in
+  the post that the CLI runs from source today.
 
 Replace every `[placeholder]` with a number from a real run before you post.
 

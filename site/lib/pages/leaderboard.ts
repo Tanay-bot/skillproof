@@ -85,7 +85,7 @@ export function renderLeaderboard(data: SiteData, chrome: Chrome): string {
   const tableRows =
     rows.length > 0
       ? rows.map((r, i) => rowHtml(r, i + 1)).join('\n')
-      : `<tr class="lb-empty-row"><td colspan="7"><div class="lb-empty"><p class="eyebrow eyebrow-tight">No results yet</p><h2>The index is empty.</h2><p>Seed the leaderboard with <code>npm run seed</code>, or run <code>npx skillproof check owner/skill --json --out data/results/owner__skill.json</code> and rebuild the site.</p><a class="btn btn-primary" href="/docs/quickstart/">Check your first skill <span aria-hidden="true">→</span></a></div></td></tr>`;
+      : `<tr class="lb-empty-row"><td colspan="7"><div class="lb-empty"><p class="eyebrow eyebrow-tight">No results yet</p><h2>The index is empty.</h2><p>Seed the leaderboard with <code>npm run seed</code>, or run <code>npx @tanay-bot/skillproof check owner/skill --json --out data/results/owner__skill.json</code> and rebuild the site.</p><a class="btn btn-primary" href="/docs/quickstart/">Check your first skill <span aria-hidden="true">→</span></a></div></td></tr>`;
 
   const dataJson = JSON.stringify(rows).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
 

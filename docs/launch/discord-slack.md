@@ -11,7 +11,7 @@ We built Skillproof, an open-source A/B tester and trust badge for agent
 skills: it runs a skill with and without it on real tasks and prints Impact,
 Cost and Risk with a 95% interval, plus an offline safety scan.
 
-Try it on a skill: npx skillproof check owner/skill (or npx skillproof scan
+Try it on a skill: npx @tanay-bot/skillproof check owner/skill (or npx @tanay-bot/skillproof scan
 ./my-skill offline, no key). Feedback welcome: [repo link]
 
 Note: the preview leaderboard rows are from the offline simulator and marked
@@ -25,7 +25,7 @@ If you maintain a skill: Skillproof checks whether it actually helps. One
 command runs an A/B test on your agent, prints a scorecard and gives you a
 README badge that links to the raw runs.
 
-  npx skillproof check ./my-skill --runs 10
+  npx @tanay-bot/skillproof check ./my-skill --runs 10
 
 It is v0.1 and free. I would love to see your scorecard and hear what the
 card gets wrong: [repo link]
@@ -39,7 +39,7 @@ results are plain JSON with a published schema, and the site is static with
 no backend. Adapters: Claude Code, Codex, Cursor, OpenCode, plus an offline
 simulator for demos.
 
-  npx skillproof scan ./my-skill
+  npx @tanay-bot/skillproof scan ./my-skill
 
 Looking for feedback on the sandbox and risk rules: [repo link]
 ```
@@ -47,7 +47,7 @@ Looking for feedback on the sandbox and risk rules: [repo link]
 ## Template D - one-liner reply (when someone asks "how do I know a skill is safe?")
 
 ```text
-You can run a static risk scan offline before installing: npx skillproof scan
+You can run a static risk scan offline before installing: npx @tanay-bot/skillproof scan
 owner/skill. It reads the files without running them and lists shell access,
 network calls, file writes and secret reads. [repo link]
 ```

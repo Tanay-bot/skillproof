@@ -21,15 +21,15 @@ JSON event stream.
 | Skill folder (with-skill runs) | `.agents/skills/<skill-name>/SKILL.md` |
 
 ```bash
-npx skillproof adapters
+npx @tanay-bot/skillproof adapters
 ```
 
 ## Run a check
 
 ```bash
 export CODEX_API_KEY="your-key"
-npx skillproof check owner/skill --adapter codex
-npx skillproof check owner/skill --adapter codex --model <model> --runs 10
+npx @tanay-bot/skillproof check owner/skill --adapter codex
+npx @tanay-bot/skillproof check owner/skill --adapter codex --model <model> --runs 10
 ```
 
 Codex looks for project skills in `.agents/skills/`. It searches from the

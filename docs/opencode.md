@@ -25,15 +25,15 @@ Older V1 packages had other names. Run `opencode --version` after install,
 then check the adapter:
 
 ```bash
-npx skillproof adapters
+npx @tanay-bot/skillproof adapters
 ```
 
 ## Run a check
 
 ```bash
 export ANTHROPIC_API_KEY="your-key"
-npx skillproof check owner/skill --adapter opencode
-npx skillproof check owner/skill --adapter opencode --model anthropic/<model> --runs 10
+npx @tanay-bot/skillproof check owner/skill --adapter opencode
+npx @tanay-bot/skillproof check owner/skill --adapter opencode --model anthropic/<model> --runs 10
 ```
 
 OpenCode model names use the `provider/model` form (for example

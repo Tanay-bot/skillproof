@@ -21,7 +21,7 @@ export function renderNotFound(chrome: Chrome): string {
     `      <div class="panel notfound-card">`,
     `        ${regMarks()}`,
     `        <p class="eyebrow eyebrow-tight">Try this instead</p>`,
-    terminal('npx skillproof check owner/skill', { comment: 'If the skill exists, this prints its scorecard and badge URL' }),
+    terminal('npx @tanay-bot/skillproof check owner/skill', { comment: 'If the skill exists, this prints its scorecard and badge URL' }),
     `      </div>`,
     `    </div>`,
     `  </div>`,

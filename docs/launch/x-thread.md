@@ -89,11 +89,11 @@ One line of markdown. A reproducible command behind it.
 ```text
 One command, no sign-up:
 
-npx skillproof check owner/skill
+npx @tanay-bot/skillproof check owner/skill
 
 Only want the safety scan? It runs offline, with no key:
 
-npx skillproof scan ./my-skill
+npx @tanay-bot/skillproof scan ./my-skill
 
 [v0.1.0 is not on npm yet: run from source today, link in the next post.]
 ```

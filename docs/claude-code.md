@@ -23,22 +23,22 @@ mode inside a fresh sandbox for every run.
 Check that the adapter is ready:
 
 ```bash
-npx skillproof adapters
+npx @tanay-bot/skillproof adapters
 ```
 
 ## Run a check
 
 ```bash
 export ANTHROPIC_API_KEY="your-key"
-npx skillproof check owner/skill
+npx @tanay-bot/skillproof check owner/skill
 # The default adapter is claude-code. These are equivalent:
-npx skillproof check owner/skill --adapter claude-code --runs 3
+npx @tanay-bot/skillproof check owner/skill --adapter claude-code --runs 3
 ```
 
 Pick a model explicitly when you want a pinned comparison:
 
 ```bash
-npx skillproof check owner/skill --adapter claude-code --model sonnet --runs 10
+npx @tanay-bot/skillproof check owner/skill --adapter claude-code --model sonnet --runs 10
 ```
 
 Without `--model`, Skillproof does not pass a model flag. The CLI uses its own

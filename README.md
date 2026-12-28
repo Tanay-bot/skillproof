@@ -3,11 +3,11 @@
 <p align="center"><strong>A test suite and trust badge for AI agent skills.</strong></p>
 
 <p align="center">
-  <img src="docs/assets/demo.gif" alt="30-second demo: run npx skillproof check on a skill, read the scorecard, and put the badge in a README" width="880">
+  <img src="docs/assets/demo.gif" alt="30-second demo: run npx @tanay-bot/skillproof check on a skill, read the scorecard, and put the badge in a README" width="880">
 </p>
 
 ```sh
-npx skillproof check owner/skill
+npx @tanay-bot/skillproof check owner/skill
 ```
 
 <p align="center">
@@ -117,23 +117,23 @@ as a helper, never as the only judge.
 
 ```sh
 # Full A/B check of a public skill (needs one agent adapter and its API key)
-npx skillproof check owner/skill
+npx @tanay-bot/skillproof check owner/skill
 
 # Check a local folder before publishing
-npx skillproof check ./my-skill
+npx @tanay-bot/skillproof check ./my-skill
 
 # Static scan only: offline, free, no API key, nothing is executed
-npx skillproof scan ./my-skill
+npx @tanay-bot/skillproof scan ./my-skill
 
 # Machine-readable result, badge URL and README snippet
-npx skillproof check owner/skill --json --badge
-npx skillproof check owner/skill --runs 10 --out result.json --badge
+npx @tanay-bot/skillproof check owner/skill --json --badge
+npx @tanay-bot/skillproof check owner/skill --runs 10 --out result.json --badge
 
 # Other useful flags
-npx skillproof check owner/skill --adapter claude-code --model sonnet --category testing
-npx skillproof check owner/skill --tasks implement-slugify-001,fix-failing-test-001 --runs 5
-npx skillproof check owner/skill --sandbox docker        # strong isolation when Docker runs
-npx skillproof adapters                                  # what is installed and ready
+npx @tanay-bot/skillproof check owner/skill --adapter claude-code --model sonnet --category testing
+npx @tanay-bot/skillproof check owner/skill --tasks implement-slugify-001,fix-failing-test-001 --runs 5
+npx @tanay-bot/skillproof check owner/skill --sandbox docker        # strong isolation when Docker runs
+npx @tanay-bot/skillproof adapters                                  # what is installed and ready
 ```
 
 Exit codes: `0` ok, `1` check or environment error, `2` bad usage. Errors always

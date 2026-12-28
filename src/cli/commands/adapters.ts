@@ -68,7 +68,7 @@ export async function executeAdapters(raw: AdaptersRawOptions, runtime: Runtime)
   }
 
   lines.push(`  ${c.dim(rule(width))}`);
-  lines.push(`  ${c.dim('Run')} ${c.bold('npx skillproof check <locator> --adapter <id>')} ${c.dim('to use one.')}`);
+  lines.push(`  ${c.dim('Run')} ${c.bold('npx @tanay-bot/skillproof check <locator> --adapter <id>')} ${c.dim('to use one.')}`);
   lines.push(`  ${c.dim('Real adapters need the agent CLI and its API key. The simulator needs nothing.')}`);
   lines.push('');
   out(`${lines.join('\n')}\n`);

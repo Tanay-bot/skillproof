@@ -149,7 +149,7 @@ serves a subpath build under its prefix.
    trust badge for AI agent skills." (display serif, "trust badge" in italic
    or underlined with green rule); sub: "Skillproof A/B tests any skill on
    real tasks, then hands you a scorecard and a badge you can wear."; command
-   terminal `npx skillproof check owner/skill` with copy; buttons "Check your
+   terminal `npx @tanay-bot/skillproof check owner/skill` with copy; buttons "Check your
    skill →" (`/docs/quickstart/`) and "See the leaderboard"
    (`/leaderboard/`). Right column (desktop): the demo GIF inside a terminal
    frame (`/assets/demo.gif`, fallback to a specimen scorecard if the GIF is

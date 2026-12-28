@@ -106,7 +106,7 @@ export function formatScanReport(skill: Skill, scan: ScanResult, c: Colors, loca
 
   lines.push(`  ${c.dim(rule(width))}`);
   lines.push(
-    `  ${c.dim('Static scan only.')} Run ${c.bold(`npx skillproof check ${locator}`)} for an A/B test against real tasks.`,
+    `  ${c.dim('Static scan only.')} Run ${c.bold(`npx @tanay-bot/skillproof check ${locator}`)} for an A/B test against real tasks.`,
   );
   lines.push('');
   return lines.join('\n');

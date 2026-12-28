@@ -23,7 +23,7 @@ and say so in the caption. Do not cut the line out.
 ### 0:10-0:25 - The command
 
 - **Picture:** Terminal, dark ink background (same palette as the docs).
-  Type: `npx skillproof check owner/skill`. Show the short progress lines:
+  Type: `npx @tanay-bot/skillproof check owner/skill`. Show the short progress lines:
   fetched, static scan (risk level), running N runs with the adapter.
 - **On-screen text:** "One command. No sign-up."
 - **Caption:** "It pulls the skill, scans it without running it, then runs
@@ -56,7 +56,7 @@ and say so in the caption. Do not cut the line out.
 
 - **Picture:** Leaderboard page with filters, then the terminal prompt.
 - **On-screen text:** "Check your skill in 60 seconds." /
-  `npx skillproof check owner/skill` / `[repo link]`
+  `npx @tanay-bot/skillproof check owner/skill` / `[repo link]`
 - **Caption:** "Free and open source. v0.1."
 
 ## Narration-free option

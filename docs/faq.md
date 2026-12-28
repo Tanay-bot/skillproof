@@ -48,9 +48,9 @@ adapter costs nothing and calls no model, but its results are simulated.
 
 ### Can I try it without an API key?
 
-Yes, for the pipeline: `npx skillproof check ./my-skill --adapter scripted`.
+Yes, for the pipeline: `npx @tanay-bot/skillproof check ./my-skill --adapter scripted`.
 Every output is marked as a simulated run and is not a measurement of your
-skill. `npx skillproof scan ./my-skill` runs fully offline on the real files.
+skill. `npx @tanay-bot/skillproof scan ./my-skill` runs fully offline on the real files.
 
 ### Can authors game the tests?
 

@@ -38,7 +38,7 @@ the real data does not support a strong claim, use Option A.
 Skillproof is a test suite and trust badge for AI agent skills: one command
 runs an A/B test on your agent, then prints a scorecard and gives you a badge.
 
-npx skillproof check owner/skill
+npx @tanay-bot/skillproof check owner/skill
 
 The problem: the skills market is large and unverified. Over 1.45 million
 skills are listed across marketplaces, only about 11,870 have any grade, the

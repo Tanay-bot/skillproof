@@ -30,7 +30,7 @@ function heroVisual(data: SiteData, chrome: Chrome, specimen: ResultDocument | n
     return [
       `<figure class="demo-frame">`,
       `  <div class="demo-bar"><span class="demo-title">zsh — skillproof</span><span class="demo-meta">30-second demo</span></div>`,
-      `  <img class="demo-gif" src="/assets/demo.gif" alt="30-second demo: run npx skillproof check on a skill, read the scorecard, and add the badge to a README.">`,
+      `  <img class="demo-gif" src="/assets/demo.gif" alt="30-second demo: run npx @tanay-bot/skillproof check on a skill, read the scorecard, and add the badge to a README.">`,
       `</figure>`,
     ].join('\n');
   }
@@ -304,7 +304,7 @@ export function renderLanding(data: SiteData, chrome: Chrome): string {
     `      <p class="eyebrow">Open source · Agent skills · v0.1</p>`,
     `      <h1>A test suite and <em>trust badge</em> for AI agent skills.</h1>`,
     `      <p class="hero-sub">Skillproof A/B tests any skill on real tasks, then hands you a scorecard and a badge you can wear.</p>`,
-    `      ${terminal('npx skillproof check owner/skill')}`,
+    `      ${terminal('npx @tanay-bot/skillproof check owner/skill')}`,
     `      <div class="hero-actions">`,
     `        <a class="btn btn-primary" href="${chrome.docs.some((d) => d.slug === 'quickstart') ? '/docs/quickstart/' : '/docs/'}">Check your skill <span aria-hidden="true">→</span></a>`,
     `        <a class="btn btn-ghost" href="/leaderboard/">See the leaderboard</a>`,

@@ -8,7 +8,7 @@ release: the product, the web presence, and the launch kit.
 
 **Product (spec).** One command, one scorecard, one badge.
 
-- `npx skillproof check owner/skill` runs an A/B test on the agent itself:
+- `npx @tanay-bot/skillproof check owner/skill` runs an A/B test on the agent itself:
   same tasks, same model, same limits; run without the skill and with the
   skill; repeat N times; report the difference with honest error bars.
 - Three-part scorecard: **Impact** (success delta + 95% CI), **Cost** (tokens,

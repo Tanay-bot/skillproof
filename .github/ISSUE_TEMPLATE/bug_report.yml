@@ -20,7 +20,7 @@ body:
     id: command
     attributes:
       label: Exact command
-      placeholder: npx skillproof check owner/skill --adapter claude-code --runs 3
+      placeholder: npx @tanay-bot/skillproof check owner/skill --adapter claude-code --runs 3
     validations:
       required: true
   - type: dropdown

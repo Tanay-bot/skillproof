@@ -1,5 +1,5 @@
 {
-  "name": "skillproof",
+  "name": "@tanay-bot/skillproof",
   "version": "0.1.0",
   "description": "A test suite and trust badge for AI agent skills. Run a real A/B test on your agent and get a scorecard in 60 seconds.",
   "license": "MIT",

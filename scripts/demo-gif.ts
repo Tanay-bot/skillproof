@@ -449,7 +449,7 @@ function buildFrames(result: ResultDocument): Frame[] {
   };
 
   const id = result.id;
-  const command = `npx skillproof check ${id}`;
+  const command = `npx @tanay-bot/skillproof check ${id}`;
   const runsPerSide = result.engine.runsPerSide;
   const taskCount = result.tasks.length;
   const totalRuns = result.runs.length || runsPerSide * taskCount * 2;
@@ -571,7 +571,7 @@ function buildFrames(result: ResultDocument): Frame[] {
   {
     const cv = newTerminal();
     let y = Y0 + 6;
-    y = drawRunsBlock(cv, promptRuns('npx skillproof check owner/skill'), X0, y, CONTENT_COLS);
+    y = drawRunsBlock(cv, promptRuns('npx @tanay-bot/skillproof check owner/skill'), X0, y, CONTENT_COLS);
     y += ROW_H;
     y = drawRunsBlock(cv, urlLine('Badge', result.badges.svg), X0, y, CONTENT_COLS);
     y = drawRunsBlock(cv, urlLine('Compare', result.badges.page), X0, y, CONTENT_COLS);
