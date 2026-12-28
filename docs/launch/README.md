@@ -38,8 +38,9 @@ here is written for copy-paste. Nothing here asks for upvotes or stars.
   `npx @tanay-bot/skillproof` resolves nothing. The unscoped name
   `skillproof` on npm belongs to another package, so the package is scoped to
   `@tanay-bot/skillproof`. Docs use `node dist/cli/index.js` for the
-  from-source path. Publish the package before launch day, or say plainly in
-  the post that the CLI runs from source today.
+  from-source path. Publish the package before launch day with `npm publish`
+  (public access is set in `package.json`), or say plainly in the post that
+  the CLI runs from source today.
 
 Replace every `[placeholder]` with a number from a real run before you post.
 

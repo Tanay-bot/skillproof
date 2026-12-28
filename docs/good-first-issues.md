@@ -12,9 +12,9 @@ on GitHub with the labels shown
 (<https://github.com/Tanay-bot/skillproof/issues?q=label%3A%22good+first+issue%22>).
 Keep 10 or more open at all times.
 
-Labels used: `good first issue`, plus one area label such as `area: scan`,
-`area: tasks`, `area: adapters`, `area: runner`, `area: score`, `area: site`,
-`area: docs`, `area: cli`.
+Labels used: `good first issue`, plus one area label: `area: scan`,
+`area: cli`, `area: tasks`, `area: fetch`, `area: adapters`, `area: docs` or
+`area: site`.
 
 ## 1. Add a scan rule for DNS lookup tools
 

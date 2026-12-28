@@ -3,6 +3,17 @@
   "version": "0.1.0",
   "description": "A test suite and trust badge for AI agent skills. Run a real A/B test on your agent and get a scorecard in 60 seconds.",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tanay-bot/skillproof.git"
+  },
+  "homepage": "https://tanay-bot.github.io/skillproof/",
+  "bugs": {
+    "url": "https://github.com/Tanay-bot/skillproof/issues"
+  },
   "type": "module",
   "bin": {
     "skillproof": "./dist/cli/index.js"

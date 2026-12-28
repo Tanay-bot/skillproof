@@ -9,7 +9,9 @@ stars arrive in the first days.
 
 ### Product and proof
 
-- [ ] Publish v0.1.0 to npm (or decide to launch from source and say so).
+- [ ] Publish v0.1.0 to npm as `@tanay-bot/skillproof` with `npm publish`
+      (the package sets public access), or decide to launch from source and
+      say so.
 - [ ] Run one real check per adapter on a real public skill. Save the JSON
       and the scorecard text: `--adapter claude-code`, `codex`, `cursor`,
       `opencode`.

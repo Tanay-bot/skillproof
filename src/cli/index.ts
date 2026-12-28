@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 /**
  * Skillproof CLI entry point.
  *
