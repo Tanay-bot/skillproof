@@ -35,7 +35,19 @@ other tools to consume.
 | `runs` | array | Every raw run: `taskId`, `side` (`baseline` or `skill`), `run` (1-based), `success`, `tokensIn`, `tokensOut`, `steps`, `seconds`, `costUsd`, `timedOut`, `cheatFlags[]`, `log`, `error`. |
 | `badges` | object | `svgPath`, `svg`, `pagePath`, `page`: where the badge and the result page live. |
 
-Nested objects:
+## Reading result freshness
+
+A Skillproof result is a snapshot of a check, not a live status. Three fields help readers understand when it was produced and what was measured:
+
+- **`checkedAt`** records the UTC date and time when the check ran. The published badge displays this date, helping readers assess how old the result is. See the [badge SVG](https://tanay-bot.github.io/skillproof/badge/OWNER/SLUG.svg).
+- **`skill.ref`** identifies the branch, tag or commit used to fetch a GitHub skill. Branches such as `main` can change over time, while an exact commit reference provides stronger reproducibility.
+- **`engine.model`** records the model identifier reported by the selected adapter. Different models can produce different outcomes, so this matters when comparing results. For the scripted simulator, this value is `sim-1`, not a real language model.
+
+To inspect the underlying evidence, readers can open the [raw runs](https://tanay-bot.github.io/skillproof/s/OWNER/SLUG/#raw-runs) on the published result page or download its complete `result.json`.
+
+Replace `OWNER` and `SLUG` with the result's repository owner and skill slug.
+
+## Nested objects
 
 - **Finding**: `ruleId`, `category`, `severity`, `title`, `message`, `file`,
   `line` (or `null`), `evidence` (redacted, or `null`).
