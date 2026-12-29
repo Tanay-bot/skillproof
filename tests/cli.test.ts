@@ -151,6 +151,8 @@ test('scan --json prints a valid offline ScanResult', () => {
     assert.equal(scan.counts.shellWrites, 0);
     assert.equal(scan.counts.cheatAttempts, 0);
     assert.match(scan.summary, /shell writes/);
+    // One-line CI summary goes to stderr only; stdout above already parsed as JSON.
+    assert.equal(res.stderr.trim(), `scan local/demo-skill: LOW risk (score ${scan.score}), 0 findings`);
     assert.ok(scan.filesScanned >= 1);
     assert.ok(scan.bytesScanned > 0);
   } finally {
