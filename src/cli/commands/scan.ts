@@ -112,6 +112,12 @@ export function formatScanReport(skill: Skill, scan: ScanResult, c: Colors, loca
   return lines.join('\n');
 }
 
+/** One-line summary for CI logs; goes to stderr so stdout stays valid JSON. */
+export function formatScanJsonSummary(skillId: string, scan: ScanResult): string {
+  const findings = `${scan.findings.length} ${scan.findings.length === 1 ? 'finding' : 'findings'}`;
+  return `scan ${skillId}: ${scan.level} risk (score ${scan.score}), ${findings}`;
+}
+
 export async function executeScan(locator: string, raw: ScanRawOptions, runtime: Runtime): Promise<void> {
   const opts = parseScanOptions(locator, raw, runtime);
   const c = colorsFor(opts.color);
@@ -131,6 +137,7 @@ export async function executeScan(locator: string, raw: ScanRawOptions, runtime:
 
     if (opts.json) {
       out(`${JSON.stringify(scan, null, 2)}\n`);
+      err(`${formatScanJsonSummary(fetched.skill.id, scan)}\n`);
     } else {
       out(formatScanReport(fetched.skill, scan, c, opts.locator));
     }
